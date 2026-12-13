@@ -1,0 +1,44 @@
+{
+	"name": "cokama/smoke-plugin-two",
+	"description": "Throwaway smoke test plugin for cokama/import-core (prefixed copy two).",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"cokama/import-core": "*"
+	},
+	"require-dev": {
+		"brianhenryie/strauss": "^0.21"
+	},
+	"repositories": [
+		{
+			"type": "path",
+			"url": "../..",
+			"options": {
+				"symlink": false
+			}
+		}
+	],
+	"autoload": {
+		"psr-4": {
+			"CokamaSmoke\\Two\\": "src/"
+		}
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
+	"config": {
+		"allow-plugins": {
+			"brianhenryie/strauss": true
+		}
+	},
+	"extra": {
+		"strauss": {
+			"target_directory": "vendor-prefixed",
+			"namespace_prefix": "CokamaSmoke\\Two\\Vendor\\",
+			"classmap_prefix": "CokamaSmoke_Two_",
+			"constant_prefix": "COKAMA_SMOKE_TWO_",
+			"packages": [
+				"cokama/import-core"
+			]
+		}
+	}
+}

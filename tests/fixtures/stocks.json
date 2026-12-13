@@ -1,0 +1,34 @@
+{
+    "generated": "2026-12-13T15:00:00Z",
+    "data": {
+        "quotes": [
+            {
+                "symbol": "AAPL",
+                "price": {
+                    "amount": 189.12,
+                    "currency": "USD"
+                },
+                "change": "+1.2%",
+                "volume": 1200345
+            },
+            {
+                "symbol": "TSLA",
+                "price": {
+                    "amount": 245.5,
+                    "currency": "USD"
+                },
+                "change": "-0.8%",
+                "volume": 998877
+            },
+            {
+                "symbol": "CRH",
+                "price": {
+                    "amount": 61.04,
+                    "currency": "EUR"
+                },
+                "change": "+0.1%",
+                "volume": 445566
+            }
+        ]
+    }
+}
