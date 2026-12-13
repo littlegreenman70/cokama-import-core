@@ -44,7 +44,7 @@ is pushed with the PR open. Nothing is merged.
 | Composer audit | `composer audit` | no advisories |
 | Docker smoke PHP 7.4 | `bin/smoke-test.sh 7.4` | PASS, run by Claude in the cloud |
 | Docker smoke PHP 8.4 | `bin/smoke-test.sh 8.4` | PASS, run by Claude in the cloud |
-| Push | `git push -u origin feature/import-core-1.2.21` | pushed at `42c6473` |
+| Push | `git push -u origin feature/import-core-1.2.21` | pushed, `main` and the feature branch both on origin |
 | Pull request | `gh pr create` | open, see the URL at the top |
 
 The Docker smoke builds two Strauss-prefixed plugins, installs real WordPress
