@@ -37,7 +37,10 @@
 		"lint": "phpcs",
 		"compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- src",
 		"stan": "phpstan analyse --memory-limit=512M",
-		"test": "phpunit",
+		"test": [
+			"@test:unit",
+			"@test:integration"
+		],
 		"test:unit": "KIC_TESTSUITE=unit phpunit --testsuite unit",
 		"test:integration": "KIC_TESTSUITE=integration phpunit --testsuite integration"
 	},
