@@ -46,6 +46,19 @@ is pushed with the PR open. Nothing is merged.
 | Docker smoke PHP 8.4 | `bin/smoke-test.sh 8.4` | PASS, run by Claude in the cloud |
 | Push | `git push -u origin feature/import-core-1.2.21` | pushed, `main` and the feature branch both on origin |
 | Pull request | `gh pr create` | open, see the URL at the top |
+| GitHub CI | `gh pr checks 1` | all 14 checks pass (6 PHP versions plus lint, twice, after `3c5d3a6`) |
+
+### CI integration failures, fixed in `3c5d3a6`
+
+Two `CacheTest` cases failed on GitHub only. The cause was real code, not the
+test setup: the WordPress test library rewrites `CREATE TABLE` to
+`CREATE TEMPORARY TABLE`, and MySQL 8.0 does not list temporary tables in
+`SHOW TABLES` (MariaDB does, which is why the suite was green on this Mac).
+`Cache::table_exists()` therefore said no, and cache reads fell through to a
+null row. It now probes with `SHOW CREATE TABLE`, which reports temporary and
+permanent tables alike, and only writes the schema version option once the
+table is confirmed. Reproduced on a local `mysql@8.0` server (port 3307) before
+fixing and re-run green there afterwards: 46/46.
 
 The Docker smoke builds two Strauss-prefixed plugins, installs real WordPress
 with MariaDB, imports every fixture (XLSX with styles, messy timetable, semi
