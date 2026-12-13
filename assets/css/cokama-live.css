@@ -1,0 +1,58 @@
+/**
+ * Cokama live table states: changed-cell flash and number arrows.
+ * Colours meet WCAG 2.1 AA on white.
+ */
+table[data-cokama-live] td.is-changed {
+	animation: cokama-live-flash 1.8s ease-out;
+}
+
+table[data-cokama-live] td.is-up,
+table[data-cokama-live] td.is-down {
+	position: relative;
+	padding-right: 1.2em;
+}
+
+.cokama-live-arrow {
+	display: inline-block;
+	margin-left: 0.35em;
+	font-size: 0.75em;
+	line-height: 1;
+	vertical-align: middle;
+}
+
+.cokama-live-arrow.is-up,
+table[data-cokama-live] td.is-up .cokama-live-arrow {
+	color: #0a6b2e;
+}
+
+.cokama-live-arrow.is-down,
+table[data-cokama-live] td.is-down .cokama-live-arrow {
+	color: #a32121;
+}
+
+[data-cokama-live-updated].is-stale,
+table[data-cokama-live].is-stale + [data-cokama-live-updated],
+table[data-cokama-live].is-stale ~ [data-cokama-live-updated] {
+	color: #6b4a00;
+}
+
+table[data-cokama-live].is-error + [data-cokama-live-updated],
+table[data-cokama-live].is-error ~ [data-cokama-live-updated] {
+	color: #a32121;
+}
+
+@keyframes cokama-live-flash {
+	0% {
+		background-color: #fff3bf;
+	}
+	100% {
+		background-color: transparent;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	table[data-cokama-live] td.is-changed {
+		animation: none;
+		background-color: #fff3bf;
+	}
+}
