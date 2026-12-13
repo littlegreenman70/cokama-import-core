@@ -33,6 +33,9 @@ add_filter( 'http_request_host_is_external', '__return_true' );
 
 add_action( 'cokama_smoke_one_fetch', array( 'CokamaSmoke\One\Smoke', 'cron_fetch' ) );
 
+// Custom cron intervals must be registered on every load, not only on activation.
+CokamaSmoke\One\Smoke::activate();
+
 register_activation_hook(
 	__FILE__,
 	static function () {

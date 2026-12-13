@@ -30,7 +30,7 @@ cleanup() {
 	docker network rm "$NETWORK" >/dev/null 2>&1 || true
 	rm -f "$LOG"
 }
-trap cleanup EXIT
+[ -n "${KIC_KEEP:-}" ] || trap cleanup EXIT
 
 if ! command -v docker >/dev/null 2>&1; then
 	if [ -d /Applications/Docker.app ]; then
@@ -102,6 +102,7 @@ done
 
 wp_cli() {
 	docker run --rm --network "$NETWORK" --volumes-from "$WEB" \
+		-e WORDPRESS_DB_HOST="${DB}:3306" -e WORDPRESS_DB_USER=wordpress -e WORDPRESS_DB_PASSWORD=wordpress -e WORDPRESS_DB_NAME=wordpress \
 		-e COKAMA_SMOKE_FIXTURES=/fixtures \
 		-e COKAMA_SMOKE_FIXTURE_URL=http://fixtures/prices.csv \
 		-e KIC_SMOKE_NS -e KIC_EXPECT_STATUS -e KIC_EXPECT_STALE -e KIC_EXPECT_NOTICES -e KIC_EXPECT_MODE \
@@ -131,6 +132,13 @@ wp_cli core is-installed
 wp_cli plugin activate smoke-one smoke-two
 wp_cli eval-file /smoke-tests/smoke/fixtures.php | tee -a "$LOG"
 
+# Running a recurring event twice in the same second makes WordPress
+# reschedule it to the timestamp it then unschedules, so wait between runs.
+run_cron() {
+	sleep 2
+	wp_cli cron event run "$1" >/dev/null
+}
+
 run_plugin() {
 	local ns="$1"
 	local prefix="$2"
@@ -142,23 +150,23 @@ run_plugin() {
 	wp_cli option update "${prefix}url_mode" good >/dev/null
 
 	echo "Smoke: $label two cron fetches"
-	wp_cli cron event run "$hook" >/dev/null
-	wp_cli cron event run "$hook" >/dev/null
+	run_cron "$hook"
+	run_cron "$hook"
 	KIC_SMOKE_NS="$ns" KIC_EXPECT_STATUS=ok KIC_EXPECT_STALE=0 KIC_EXPECT_NOTICES=0 KIC_EXPECT_MODE=ok \
 		wp_cli eval-file /smoke-tests/smoke/state.php | tee -a "$LOG"
 
 	echo "Smoke: $label broken feed keeps last good data and alerts once"
 	wp_cli option update "${prefix}url_mode" missing >/dev/null
-	wp_cli cron event run "$hook" >/dev/null
+	run_cron "$hook"
 	KIC_SMOKE_NS="$ns" KIC_EXPECT_STATUS=failed KIC_EXPECT_STALE=1 KIC_EXPECT_NOTICES=1 KIC_EXPECT_MODE=failing \
 		wp_cli eval-file /smoke-tests/smoke/state.php | tee -a "$LOG"
-	wp_cli cron event run "$hook" >/dev/null
+	run_cron "$hook"
 	KIC_SMOKE_NS="$ns" KIC_EXPECT_STATUS=failed KIC_EXPECT_STALE=1 KIC_EXPECT_NOTICES=1 KIC_EXPECT_MODE=failing \
 		wp_cli eval-file /smoke-tests/smoke/state.php | tee -a "$LOG"
 
 	echo "Smoke: $label recovers once"
 	wp_cli option update "${prefix}url_mode" good >/dev/null
-	wp_cli cron event run "$hook" >/dev/null
+	run_cron "$hook"
 	KIC_SMOKE_NS="$ns" KIC_EXPECT_STATUS=ok KIC_EXPECT_STALE=0 KIC_EXPECT_NOTICES=2 KIC_EXPECT_MODE=ok \
 		wp_cli eval-file /smoke-tests/smoke/state.php | tee -a "$LOG"
 }
