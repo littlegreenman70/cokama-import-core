@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<ruleset name="Cokama Import Core">
+	<description>WordPress Coding Standards for cokama-import-core (PSR-4 library).</description>
+
+	<file>src</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/vendor-prefixed/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/tests/wordpress/*</exclude-pattern>
+	<exclude-pattern>*/tests/fixtures/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+
+	<rule ref="WordPress">
+		<!-- A library cannot own a text domain; Strings::get() translates at runtime. -->
+		<exclude name="WordPress.WP.I18n"/>
+		<!-- PSR-4 / Composer classmap filenames. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Property/@var blocks are documented by type; short prose is optional. -->
+		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
+		<exclude name="Generic.Commenting.DocComment.ShortNotCapital"/>
+		<!-- PHPUnit test methods are named after behaviour. -->
+		<exclude name="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid"/>
+		<!-- Exceptions are never echoed: consuming plugins escape messages when they render them. -->
+		<exclude name="WordPress.Security.EscapeOutput"/>
+		<!-- Readers open, read and close local files chosen by the plugin (uploads, temp files). Remote reads go through wp_safe_remote_get() in UrlReader. -->
+		<exclude name="WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_file_get_contents"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_fopen"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_fclose"/>
+		<!-- Support\Url and Support\Json fall back to the PHP functions when WordPress is not loaded (unit tests). -->
+		<exclude name="WordPress.WP.AlternativeFunctions.parse_url_parse_url"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.json_encode_json_encode"/>
+		<!-- TempFile writes and removes temp files on CLI too, where WP_Filesystem is unavailable; delete() prefers wp_delete_file() when it exists. -->
+		<exclude name="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.unlink_unlink"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.strip_tags_strip_tags"/>
+		<!-- Intervals are built from the Scheduler::INTERVALS map, so the value is not a literal. -->
+		<exclude name="WordPress.WP.CronInterval"/>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="Cokama"/>
+				<element value="cokama_import"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<config name="testVersion" value="7.4-"/>
+	<config name="minimum_supported_wp_version" value="6.5"/>
+</ruleset>

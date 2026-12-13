@@ -1,0 +1,15 @@
+/vendor/
+/vendor-prefixed/
+/node_modules/
+.phpunit.result.cache
+*.log
+.DS_Store
+/tests/wordpress/
+/tmp/
+composer.lock
+/tests/smoke-plugin/vendor/
+/tests/smoke-plugin/composer.lock
+/tests/smoke-plugin/vendor-prefixed/
+/tests/smoke-plugin-two/vendor/
+/tests/smoke-plugin-two/composer.lock
+/tests/smoke-plugin-two/vendor-prefixed/
