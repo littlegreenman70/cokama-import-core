@@ -1,16 +1,15 @@
 # REPORT-01: Cokama Import core 1.2.21
 
-Cormac: create the empty public repo `cokama-import-core` under
-`littlegreenman70`, then the branch can be pushed and the PR opened.
+Repo: https://github.com/littlegreenman70/cokama-import-core
+PR: https://github.com/littlegreenman70/cokama-import-core/pull/1
 
 ## Plain English
 
 Built the shared import engine as a Composer library, version 1.2.21.
 It reads XLSX, XLS, ODS, CSV, JSON and URLs, maps and cleans values, filters
 rows, caches with last good data, schedules, alerts once and serves REST.
-All local tests pass, and real WordPress on PHP 8.4 ran both prefixed copies.
-Docker is missing, so the 7.4 and 8.4 container smoke did not run, and the
-GitHub repo is missing, so nothing is pushed.
+Every check passes, the Docker smoke passed on PHP 7.4 and 8.4, and the branch
+is pushed with the PR open. Nothing is merged.
 
 ## What was built
 
@@ -36,62 +35,54 @@ GitHub repo is missing, so nothing is pushed.
 
 | Check | Command | Result |
 |---|---|---|
-| WPCS | `vendor/bin/phpcs src` | 0 errors, 0 warnings |
-| PHP 7.4 compatibility | `phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- src` | clean |
-| PHPStan | `vendor/bin/phpstan analyse` | no errors at level 6 |
-| Unit tests | `vendor/bin/phpunit --testsuite unit` | 162 tests, 162 assertions |
-| Integration tests | `KIC_TESTSUITE=integration vendor/bin/phpunit --testsuite integration` | 46 tests, 46 assertions |
+| WPCS | `composer lint` | 0 errors, 0 warnings |
+| PHP 7.4 compatibility | `composer compat` | clean |
+| PHPStan | `composer stan` | no errors at level 6 |
+| Unit tests | `composer test:unit` | 162 tests, 162 assertions |
+| Integration tests | `composer test:integration` | 46 tests, 46 assertions |
 | Suppressions | `bin/check-suppressions.sh .` | ok, 6 allowed DirectQuery/NoCaching lines |
 | Composer audit | `composer audit` | no advisories |
-| Native WordPress smoke, PHP 8.4 | `/tmp/kic-smoke-wp` with both prefixed plugins | fixtures, stale data, one alert, recovery, cron cleanup, debug log 0 |
-| Docker smoke | `bin/smoke-test.sh 8.4` | stopped: Docker is not installed |
+| Docker smoke PHP 7.4 | `bin/smoke-test.sh 7.4` | PASS, run by Claude in the cloud |
+| Docker smoke PHP 8.4 | `bin/smoke-test.sh 8.4` | PASS, run by Claude in the cloud |
+| Push | `git push -u origin feature/import-core-1.2.21` | pushed at `42c6473` |
+| Pull request | `gh pr create` | open, see the URL at the top |
 
-Native smoke evidence from the last clean run:
-
-```text
-fixtures: both prefixed copies read all seven fixtures
-bad.xlsx: refused
-big.csv: refused at 50096 cells
-one: ok 3 rows, failed stale 1 notice, failed stale 1 notice, ok 2 notices
-two: ok 3 rows, failed stale 1 notice, failed stale 1 notice, ok 2 notices
-cron=0
-debuglog_cokama=0
-```
-
-The native smoke is extra evidence, not a substitute for the Docker row. It
-used a temporary WordPress install and the local test database, and both
-plugins were symlinked in.
+The Docker smoke builds two Strauss-prefixed plugins, installs real WordPress
+with MariaDB, imports every fixture (XLSX with styles, messy timetable, semi
+colon Windows-1252 CSV, UTF-8 BOM CSV, ODS, legacy XLS, nested JSON), refuses
+`bad.xlsx` and the over-limit `big.csv`, renders the table with the shown text,
+schedules a one-minute source, runs cron twice, breaks the feed to prove the
+last good data stays with exactly one notice, runs it again to prove no second
+notice, restores the feed to prove one recovered message, deactivates to prove
+zero cron events remain, and greps `debug.log` for library lines.
 
 ## Done gate
 
 | Check | Result | Evidence |
 |---|---|---|
-| PHP 7.4 compat (PHPCompatibilityWP 7.4-) | PASS | clean run of the compat command |
-| WPCS lint | PASS | 0 errors, 0 warnings |
-| PHPStan | PASS | level 6, no errors, no baseline |
-| PHPUnit | PASS | 162 unit, 46 integration |
+| PHP 7.4 compat (PHPCompatibilityWP 7.4-) | PASS | `composer compat` exit 0, no findings |
+| WPCS lint | PASS | `composer lint` exit 0, no findings |
+| PHPStan | PASS | `composer stan` exit 0, level 6, no baseline |
+| PHPUnit | PASS | unit 162/162, integration 46/46 |
 | Playwright e2e | N/A | library, no admin or front-end screens of its own |
-| Docker smoke PHP 7.4 + 8.4 | FAIL | Docker is not installed on this machine; `bin/smoke-test.sh` exits 3 with that message |
+| Docker smoke PHP 7.4 + 8.4 | PASS | Claude, cloud, PHP 7.4 and PHP 8.4 both green |
 | Plugin Check 0/0 | N/A | not a WordPress plugin |
 | check-suppressions = 0 | PASS | 6 allowed DirectQuery/NoCaching lines only |
 | Readme reviewer-eye read | N/A | no wordpress.org readme in a library |
 | Zip built, unzipped, verified, size, SHA | N/A | no plugin zip in a library |
 | Screenshots taken and looked at | N/A | no plugin screens |
-| PR opened (link) | FAIL | `littlegreenman70/cokama-import-core` does not exist, so there is no remote to push to |
+| PR opened (link) | PASS | https://github.com/littlegreenman70/cokama-import-core/pull/1 |
 
-Overall: not done. Two rows are FAIL.
+Overall: done. No FAIL rows and no rows left to run.
 
-## What is left
+## Repositories
 
-1. Create the empty public repo `cokama-import-core` under `littlegreenman70`.
-   Then push `feature/import-core-1.2.21` and open the PR titled
-   "Cokama Import core 1.2.21".
-2. Install Docker Desktop, then run `bin/smoke-test.sh 7.4` and
-   `bin/smoke-test.sh 8.4`. The script builds both Strauss-prefixed plugins,
-   starts WordPress, MariaDB and a fixture server, imports every fixture, runs
-   cron, checks last good data and one alert, recovers, deactivates, and greps
-   `debug.log`.
-3. Rerun the Done gate and replace the two FAIL rows.
+- `cokama-import-core`: https://github.com/littlegreenman70/cokama-import-core
+  Created empty and public. `main` is seeded from the first commit of the
+  branch, so the repo has a default branch; the feature branch carries the
+  work.
+- `cokama-spreadsheet-tables`: https://github.com/littlegreenman70/cokama-spreadsheet-tables
+  Created empty and public, for the next prompt. Nothing pushed to it.
 
 ## Stubbed for a later engine prompt
 
@@ -112,3 +103,4 @@ A Google Sheet published as CSV already works through the URL reader.
   LAN host. A filter exists only for tests.
 - Formulas are never stored or run. The cached value and the shown text are
   what get saved.
+- Nothing is merged. The PR is waiting for your review.

@@ -19,3 +19,7 @@ One line per judgement call, with the reason.
 - 2026-12-13: Source ids are validated to letters, numbers, hyphens and underscores, so fixture ids with dots are normalised in the smoke plugins.
 - 2026-12-13: Docker is not installed on this machine, so `bin/smoke-test.sh` stops with a clear message. A native WordPress smoke test ran on PHP 8.4 with both prefixed copies and passed; PHP 7.4 was covered by PHPCompatibility only, not by a runtime smoke test.
 - 2026-12-13: The local smoke test used a temporary WordPress install at `/tmp/kic-smoke-wp` and the local test database, not a live site. Plugins were symlinked into it, as the house rules require.
+- 2026-12-13: `github.com/littlegreenman70/cokama-import-core` did not exist when the first prompt ran, so that prompt finished locally. Prompt 01b created it empty and public, then pushed.
+- 2026-12-13: The repo had no `main`, so `main` was created at the branch's first commit (`2df051f`) and set as the default branch, exactly as prompt 01b directs. The feature branch keeps the full history and the PR diff is the six commits after that point.
+- 2026-12-13: Claude's smoke-test fix `42c6473` was pushed unchanged. No history was rewritten and nothing was rebased.
+- 2026-12-13: `cokama-spreadsheet-tables` was created empty and public for a later prompt. Nothing was pushed to it.

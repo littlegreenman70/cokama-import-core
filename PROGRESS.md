@@ -14,10 +14,15 @@
 - Unit tests: 162 passing. Integration tests with the WordPress test library: 46 passing.
 - WPCS, PHPCompatibilityWP 7.4-, PHPStan level 6 and suppression audit all clean.
 - Fixtures and generator committed.
-- Smoke plugin sources for two prefixed copies, `bin/smoke-test.sh`, native WordPress smoke on PHP 8.4 passed.
+- Smoke plugin sources for two prefixed copies, `bin/smoke-test.sh`, Docker smoke
+  passed on PHP 7.4 and PHP 8.4 (run by Claude in the cloud).
 - Docs: table data format, filters. README with Composer and Strauss setup.
+- `github.com/littlegreenman70/cokama-import-core` created and pushed: `main`
+  seeded from the first commit, `feature/import-core-1.2.21` at `42c6473`.
+- PR opened: https://github.com/littlegreenman70/cokama-import-core/pull/1
 
 ## Next
 
-- Create `github.com/littlegreenman70/cokama-import-core`, push the branch and open the PR.
-- Run `bin/smoke-test.sh 7.4` and `bin/smoke-test.sh 8.4` on a machine with Docker, then record both results.
+- Review and merge the PR when Cormac is ready. Nothing is merged by the agent.
+- Prompt 02 builds `cokama-spreadsheet-tables`; the empty public repo exists at
+  https://github.com/littlegreenman70/cokama-spreadsheet-tables
