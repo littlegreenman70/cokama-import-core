@@ -51,6 +51,7 @@ final class Theme {
 				'label'  => Strings::get( 'Clean' ),
 				'dot'    => '#2271b1',
 				'tokens' => array(
+					'sheet'          => '#ffffff',
 					'bg'             => '#ffffff',
 					'surface'        => '#ffffff',
 					'text'           => '#1d2327',
@@ -79,6 +80,7 @@ final class Theme {
 				'label'  => Strings::get( 'Minimal' ),
 				'dot'    => '#f6f7f7',
 				'tokens' => array(
+					'sheet'          => '#ffffff',
 					'bg'             => 'transparent',
 					'surface'        => 'transparent',
 					'text'           => '#1d2327',
@@ -107,6 +109,7 @@ final class Theme {
 				'label'  => Strings::get( 'Striped' ),
 				'dot'    => '#eef2f7',
 				'tokens' => array(
+					'sheet'          => '#ffffff',
 					'bg'             => '#ffffff',
 					'surface'        => '#ffffff',
 					'text'           => '#1d2327',
@@ -135,6 +138,7 @@ final class Theme {
 				'label'  => Strings::get( 'Bold' ),
 				'dot'    => '#1d2327',
 				'tokens' => array(
+					'sheet'          => '#ffffff',
 					'bg'             => '#ffffff',
 					'surface'        => '#ffffff',
 					'text'           => '#14171a',
@@ -163,6 +167,7 @@ final class Theme {
 				'label'  => Strings::get( 'Dark' ),
 				'dot'    => '#14181d',
 				'tokens' => array(
+					'sheet'          => '#14181d',
 					'bg'             => '#14181d',
 					'surface'        => '#1b2129',
 					'text'           => '#f2f4f7',
@@ -191,6 +196,7 @@ final class Theme {
 				'label'  => Strings::get( 'Soft cards' ),
 				'dot'    => '#eaf1f8',
 				'tokens' => array(
+					'sheet'          => '#ffffff',
 					'bg'             => 'transparent',
 					'surface'        => '#f7fafd',
 					'text'           => '#1d2327',
@@ -314,12 +320,14 @@ final class Theme {
 		$tokens['accent']      = $accent;
 		$tokens['accent-text'] = self::readable_on( $accent );
 
-		// A token may point at the accent or the text that sits on it.
+		// A token may point at the accent, the text on it, or the body text.
 		foreach ( $tokens as $key => $value ) {
 			if ( 'accent' === $value ) {
 				$tokens[ $key ] = $accent;
 			} elseif ( 'accent-text' === $value ) {
 				$tokens[ $key ] = $tokens['accent-text'];
+			} elseif ( 'text' === $value && 'text' !== $key && isset( $tokens['text'] ) ) {
+				$tokens[ $key ] = $tokens['text'];
 			}
 		}
 
