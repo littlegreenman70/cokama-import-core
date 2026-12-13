@@ -420,6 +420,10 @@ final class ValueCleaner {
 			return null;
 		}
 
+		if ( ! class_exists( '\\PhpOffice\\PhpSpreadsheet\\Shared\\Date' ) ) {
+			return null;
+		}
+
 		try {
 			$date = ExcelDate::excelToDateTimeObject( $serial );
 		} catch ( \Exception $exception ) {

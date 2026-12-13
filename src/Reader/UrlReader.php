@@ -68,7 +68,7 @@ final class UrlReader implements ReaderInterface {
 	 */
 	public function __construct( ?HttpClientInterface $client = null, ?SpreadsheetReader $spreadsheets = null, ?JsonReader $json = null ) {
 		$this->client       = null !== $client ? $client : new WpHttpClient();
-		$this->spreadsheets = null !== $spreadsheets ? $spreadsheets : new SpreadsheetReader();
+		$this->spreadsheets = $spreadsheets;
 		$this->json         = null !== $json ? $json : new JsonReader();
 	}
 
@@ -150,7 +150,23 @@ final class UrlReader implements ReaderInterface {
 			return $this->json->read( $handoff, $options );
 		}
 
-		return $this->spreadsheets->read( $handoff, $options );
+		return $this->spreadsheet_reader()->read( $handoff, $options );
+	}
+
+	/**
+	 * Spreadsheet reader, created only when a spreadsheet is actually read.
+	 *
+	 * Keeps CSV and JSON feeds working in a plugin that does not bundle
+	 * PhpSpreadsheet.
+	 *
+	 * @return SpreadsheetReader
+	 */
+	private function spreadsheet_reader() {
+		if ( null === $this->spreadsheets ) {
+			$this->spreadsheets = new SpreadsheetReader();
+		}
+
+		return $this->spreadsheets;
 	}
 
 	/**

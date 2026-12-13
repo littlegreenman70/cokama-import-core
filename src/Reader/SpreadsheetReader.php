@@ -61,7 +61,27 @@ final class SpreadsheetReader implements ReaderInterface {
 			return $this->read_text( $bytes, $source, $options );
 		}
 
+		$this->require_engine();
+
 		return $this->read_spreadsheet( $bytes, $type, $source, $options );
+	}
+
+	/**
+	 * Make sure the spreadsheet engine is installed.
+	 *
+	 * PhpSpreadsheet is an optional dependency, so a plugin that only reads
+	 * CSV and JSON does not ship it. Asking for an XLSX without it gets a
+	 * plain-English error rather than a fatal.
+	 *
+	 * @throws ImportException When PhpSpreadsheet is missing.
+	 * @return void
+	 */
+	private function require_engine() {
+		if ( class_exists( '\\PhpOffice\\PhpSpreadsheet\\Reader\\Xlsx' ) ) {
+			return;
+		}
+
+		throw new ImportException( 'Reading XLSX, XLS and ODS files needs the spreadsheet engine, which this plugin does not include. Upload a CSV file instead.' );
 	}
 
 	/**
@@ -79,6 +99,8 @@ final class SpreadsheetReader implements ReaderInterface {
 		if ( Source::TYPE_CSV === $type || Source::TYPE_JSON === $type ) {
 			return array();
 		}
+
+		$this->require_engine();
 
 		$temp = TempFile::create( $bytes );
 		try {

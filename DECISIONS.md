@@ -28,3 +28,5 @@ One line per judgement call, with the reason.
 - **Six themes are always on, and the filter can only add.** `cokama_import_themes` lets Pro add a theme but never remove one, so no free theme can be locked away.
 - **Text on the accent colour is chosen, not asked for.** `readable_on()` picks white or near-black, so a user accent never produces unreadable button text. The warning covers headings written in the accent and fixed theme pairs instead.
 - **Contrast is checked in PHP, not only by eye.** The picker shows the same AA maths the tests use, so a colour that passes in the browser passes in CI.
+- **PhpSpreadsheet is optional, not required.** It is now `suggest` plus a dev dependency, and every entry point that needs it checks for it first. That lets Timetables and Stock Ticker share `Theme`, `UrlReader` and `JsonReader` without shipping 10 MB of spreadsheet code they never call. Tables lists it explicitly in its own composer.json.
+- **The spreadsheet reader is created on demand.** `UrlReader` used to build one in its constructor, which loaded PhpSpreadsheet even for a JSON feed. It is now made only when a spreadsheet is actually read.
