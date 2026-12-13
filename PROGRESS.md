@@ -28,3 +28,8 @@
 - Review and merge the PR when Cormac is ready. Nothing is merged by the agent.
 - Prompt 02 builds `cokama-spreadsheet-tables`; the empty public repo exists at
   https://github.com/littlegreenman70/cokama-spreadsheet-tables
+
+## Prompt 05: shared themes
+
+- `Cokama\Import\Theme\Theme`: six family themes (Clean, Minimal, Striped, Bold, Dark, Soft cards), accent colour, token resolution, WCAG AA contrast maths and a plain-English warning. One filter, `cokama_import_themes`, lets an add-on add more.
+- Unit tests cover the theme list, token completeness, AA pass for every theme at the default accent, a pale-accent warning, unknown-id fallback, accent token resolution, CSS prefixing and the contrast maths.

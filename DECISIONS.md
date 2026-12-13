@@ -24,3 +24,7 @@ One line per judgement call, with the reason.
 - 2026-12-13: Claude's smoke-test fix `42c6473` was pushed unchanged. No history was rewritten and nothing was rebased.
 - 2026-12-13: `cokama-spreadsheet-tables` was created empty and public for a later prompt. Nothing was pushed to it.
 - 2026-12-13: `Cache::table_exists()` now uses `SHOW CREATE TABLE` instead of `SHOW TABLES LIKE`. The WordPress test library rewrites `CREATE TABLE` to `CREATE TEMPORARY TABLE`; MySQL 8.0 does not list temporary tables in `SHOW TABLES` (MariaDB does), so the CI-only failures were ours, not the test setup's. The same check also proves the table after `dbDelta()` before the schema version option is written, so a failed CREATE is retried rather than skipped.
+- **Themes are tokens, not stylesheets.** A theme is a map of CSS custom properties plus a resolved accent. Every plugin writes its own CSS against those variables, so a theme keeps the same family look without the library shipping plugin markup or class names.
+- **Six themes are always on, and the filter can only add.** `cokama_import_themes` lets Pro add a theme but never remove one, so no free theme can be locked away.
+- **Text on the accent colour is chosen, not asked for.** `readable_on()` picks white or near-black, so a user accent never produces unreadable button text. The warning covers headings written in the accent and fixed theme pairs instead.
+- **Contrast is checked in PHP, not only by eye.** The picker shows the same AA maths the tests use, so a colour that passes in the browser passes in CI.
