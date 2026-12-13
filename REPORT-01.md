@@ -6,13 +6,11 @@ Cormac: create the empty public repo `cokama-import-core` under
 ## Plain English
 
 Built the shared import engine as a Composer library, version 1.2.21.
-It reads XLSX, XLS, ODS, CSV and JSON, fetches URLs safely, cleans and maps
-values, filters rows, caches with last good data, schedules fetches, alerts
-once, serves a REST table and refreshes it in the browser.
-Every local test passes, and a real WordPress site on PHP 8.4 ran both
-prefixed copies, all fixtures, the failure and recovery cycle and cron cleanup.
-Two things are left: Docker is not installed, so the 7.4 and 8.4 container
-smoke could not run, and the GitHub repo does not exist, so nothing is pushed.
+It reads XLSX, XLS, ODS, CSV, JSON and URLs, maps and cleans values, filters
+rows, caches with last good data, schedules, alerts once and serves REST.
+All local tests pass, and real WordPress on PHP 8.4 ran both prefixed copies.
+Docker is missing, so the 7.4 and 8.4 container smoke did not run, and the
+GitHub repo is missing, so nothing is pushed.
 
 ## What was built
 
