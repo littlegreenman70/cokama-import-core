@@ -84,6 +84,9 @@ jobs:
       - name: Run unit tests
         run: composer test:unit
 
+      - name: Install Subversion (needed by the WordPress test library installer)
+        run: sudo apt-get update -q && sudo apt-get install -y -q subversion
+
       - name: Install the WordPress test library
         run: bin/install-wp-tests.sh cokama_import_tests root '' 127.0.0.1 latest
 
