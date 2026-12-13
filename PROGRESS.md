@@ -21,6 +21,8 @@
   seeded from the first commit, `feature/import-core-1.2.21` at `42c6473`.
 - PR opened: https://github.com/littlegreenman70/cokama-import-core/pull/1
 
+- CI fix (prompt 02): `Cache::table_exists()` uses `SHOW CREATE TABLE`, which sees temporary tables. Integration suite now passes on MySQL 8.0 (reproduced locally on mysql@8.0 port 3307) and MariaDB 12.3.
+
 ## Next
 
 - Review and merge the PR when Cormac is ready. Nothing is merged by the agent.

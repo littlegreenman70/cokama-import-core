@@ -235,6 +235,12 @@ final class Cache {
 			) {$charset};"
 		);
 
+		// Only remember the schema version when the table is really there, so a
+		// failed CREATE is retried on the next save instead of being skipped.
+		if ( ! $this->table_exists( $table ) ) {
+			return;
+		}
+
 		$this->store->update_option( 'cache_table_version', self::TABLE_VERSION );
 	}
 
@@ -324,13 +330,20 @@ final class Cache {
 	/**
 	 * Whether a table exists.
 	 *
+	 * SHOW CREATE TABLE is used rather than SHOW TABLES because it also reports
+	 * temporary tables, which is what the WordPress test library creates.
+	 *
 	 * @param string $table Table name.
 	 * @return bool
 	 */
 	private function table_exists( $table ) {
 		global $wpdb;
 
-		return $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- Engine cache table existence check.
+		$suppress = $wpdb->suppress_errors( true );
+		$exists   = $wpdb->get_var( $wpdb->prepare( 'SHOW CREATE TABLE %i', $table ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange -- Engine cache table existence check.
+		$wpdb->suppress_errors( $suppress );
+
+		return is_string( $exists ) && '' !== $exists;
 	}
 
 	/**
