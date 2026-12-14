@@ -93,9 +93,12 @@ docker run -d --name "$WEB" --network "$NETWORK" \
 	"$WP_IMAGE" >/dev/null
 
 echo "Waiting for MariaDB…"
-for _ in $(seq 1 60); do
-	if docker exec "$DB" mariadb-admin ping -h 127.0.0.1 -uroot -psmoke --silent >/dev/null 2>&1; then
-		break
+MYSQL_WAIT=0
+until docker exec "$DB" mariadb -h127.0.0.1 -uroot -psmoke -e 'SELECT 1' >/dev/null 2>&1; do
+	MYSQL_WAIT=$((MYSQL_WAIT + 2))
+	if [ "${MYSQL_WAIT}" -ge 120 ]; then
+		echo "FAIL: MariaDB did not accept queries within 120 seconds" >&2
+		exit 1
 	fi
 	sleep 2
 done
