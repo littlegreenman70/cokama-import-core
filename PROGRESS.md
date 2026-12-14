@@ -33,3 +33,7 @@
 
 - `Cokama\Import\Theme\Theme`: six family themes (Clean, Minimal, Striped, Bold, Dark, Soft cards), accent colour, token resolution, WCAG AA contrast maths and a plain-English warning. One filter, `cokama_import_themes`, lets an add-on add more.
 - Unit tests cover the theme list, token completeness, AA pass for every theme at the default accent, a pale-accent warning, unknown-id fallback, accent token resolution, CSS prefixing and the contrast maths.
+
+## Prompt 06
+
+- CI: Subversion install no longer depends on the Microsoft apt index that 403s on Ubuntu 26.04.

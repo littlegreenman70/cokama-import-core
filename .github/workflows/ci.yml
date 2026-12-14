@@ -85,7 +85,13 @@ jobs:
         run: composer test:unit
 
       - name: Install Subversion (needed by the WordPress test library installer)
-        run: sudo apt-get update -q && sudo apt-get install -y -q subversion
+        run: |
+          # GitHub ubuntu-latest is now Ubuntu 26.04. The preinstalled Microsoft
+          # apt index 403s there, so apt-get update fails before Subversion can
+          # be installed. This job only needs Ubuntu's own packages.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update -q
+          sudo apt-get install -y -q subversion
 
       - name: Install the WordPress test library
         run: bin/install-wp-tests.sh cokama_import_tests root '' 127.0.0.1 latest
