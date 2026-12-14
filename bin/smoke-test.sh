@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# PHP code passed to wp eval is intentionally single-quoted.
+# shellcheck disable=SC2016
 # Real WordPress smoke test for cokama-import-core.
 # Usage: bin/smoke-test.sh [7.4|8.4]
 #
