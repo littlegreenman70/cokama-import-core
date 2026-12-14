@@ -320,10 +320,20 @@ final class Theme {
 		$tokens['accent']      = $accent;
 		$tokens['accent-text'] = self::readable_on( $accent );
 
+		// Accent used as ink must stay readable on the theme's page and
+		// surface. A pale accent falls back to the body text colour.
+		$page_bg = isset( $tokens['bg'] ) && 'transparent' !== $tokens['bg'] ? $tokens['bg'] : '#ffffff';
+		$surface = isset( $tokens['surface'] ) && 'transparent' !== $tokens['surface'] ? $tokens['surface'] : $page_bg;
+		$ink     = $accent;
+		if ( self::contrast( $accent, $page_bg ) < self::AA || self::contrast( $accent, $surface ) < self::AA ) {
+			$ink = isset( $tokens['text'] ) ? $tokens['text'] : '#1d2327';
+		}
+		$tokens['accent-ink'] = $ink;
+
 		// A token may point at the accent, the text on it, or the body text.
 		foreach ( $tokens as $key => $value ) {
 			if ( 'accent' === $value ) {
-				$tokens[ $key ] = $accent;
+				$tokens[ $key ] = 'heading' === $key ? $ink : $accent;
 			} elseif ( 'accent-text' === $value ) {
 				$tokens[ $key ] = $tokens['accent-text'];
 			} elseif ( 'text' === $value && 'text' !== $key && isset( $tokens['text'] ) ) {

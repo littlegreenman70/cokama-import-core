@@ -89,6 +89,25 @@ final class ThemeTest extends TestCase {
 	}
 
 	/**
+	 * The accent-as-ink token stays readable on the page and on the surface,
+	 * even when the accent is a pale yellow.
+	 *
+	 * @return void
+	 */
+	public function test_accent_ink_stays_readable_for_every_theme_and_accent() {
+		foreach ( Theme::ids() as $id ) {
+			foreach ( array( Theme::DEFAULT_ACCENT, '#ffe066' ) as $accent ) {
+				$tokens  = Theme::tokens( $id, $accent );
+				$page    = 'transparent' === $tokens['bg'] ? '#ffffff' : $tokens['bg'];
+				$surface = 'transparent' === $tokens['surface'] ? $page : $tokens['surface'];
+				$this->assertArrayHasKey( 'accent-ink', $tokens, $id . ' ' . $accent );
+				$this->assertGreaterThanOrEqual( Theme::AA, Theme::contrast( $tokens['accent-ink'], $page ), $id . ' ' . $accent . ' page' );
+				$this->assertGreaterThanOrEqual( Theme::AA, Theme::contrast( $tokens['accent-ink'], $surface ), $id . ' ' . $accent . ' surface' );
+			}
+		}
+	}
+
+	/**
 	 * The CSS string is a style-attribute body with the custom prefix.
 	 *
 	 * @return void
