@@ -37,3 +37,8 @@
 ## Prompt 06
 
 - CI: Subversion install no longer depends on the Microsoft apt index that 403s on Ubuntu 26.04.
+## Prompt 07
+
+- Fixed `bin/smoke-test.sh`: TCP MariaDB `SELECT 1` wait with 120-second timeout; here-string checks; offline `SMOKE_EXTRA` activates bundled plugins only.
+- Added `accent-ink` theme token so a pale accent falls back to readable body text on headings and links.
+- Next: green PR checks and merge by Cormac.
