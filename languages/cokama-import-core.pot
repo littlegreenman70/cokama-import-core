@@ -1,7 +1,7 @@
 # Cokama Import Core translation template.
 msgid ""
 msgstr ""
-"Project-Id-Version: Cokama Import Core 1.2.21\n"
+"Project-Id-Version: Cokama Import Core 1.2.22\n"
 "Report-Msgid-Bugs-To: https://cokama.com/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

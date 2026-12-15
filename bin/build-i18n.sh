@@ -36,7 +36,7 @@ header = (
 	'# Cokama Import Core translation template.\n'
 	'msgid ""\n'
 	'msgstr ""\n'
-	'"Project-Id-Version: Cokama Import Core 1.2.21\\n"\n'
+	'"Project-Id-Version: Cokama Import Core 1.2.22\\n"\n'
 	'"Report-Msgid-Bugs-To: https://cokama.com/\\n"\n'
 	'"Last-Translator: FULL NAME <EMAIL@ADDRESS>\\n"\n'
 	'"Language-Team: LANGUAGE <LL@li.org>\\n"\n'

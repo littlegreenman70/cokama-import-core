@@ -7,7 +7,7 @@ It is a PHP library, not a plugin. There is nothing to activate. Each plugin
 requires it with Composer and bundles a prefixed copy with Strauss, the same
 way as `cokama-tools-core`.
 
-Version: 1.2.21. Licence: GPL-2.0-or-later. PHP 7.4 or newer.
+Version: 1.2.22. Licence: GPL-2.0-or-later. PHP 7.4 or newer.
 
 ## What it does
 
