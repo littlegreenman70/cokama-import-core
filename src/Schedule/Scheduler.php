@@ -75,7 +75,7 @@ final class Scheduler {
 		$intervals = array();
 		foreach ( self::INTERVALS as $key => $details ) {
 			$intervals[ $key ] = array(
-				'label'   => isset( $labels[ $key ] ) ? $labels[ $key ] : $details[0],
+				'label'   => $labels[ $key ],
 				'seconds' => $details[1],
 			);
 		}
