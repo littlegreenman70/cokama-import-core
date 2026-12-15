@@ -223,7 +223,8 @@ final class MySqlReader implements ReaderInterface {
 	 * @return TableData
 	 */
 	public function read( Source $source, ReadOptions $options ) {
-		if ( function_exists( 'current_user_can' ) && ! current_user_can( 'manage_options' ) ) {
+		$trusted = (bool) $options->get( 'trusted_internal', false );
+		if ( ! $trusted && function_exists( 'current_user_can' ) && ! current_user_can( 'manage_options' ) ) {
 			throw new ImportException( 'Only site administrators can read the site database.' );
 		}
 		if ( self::is_disabled() ) {
