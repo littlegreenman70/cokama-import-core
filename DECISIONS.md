@@ -39,3 +39,4 @@ One line per judgement call, with the reason.
 - 2026-12-15: Private OneDrive/SharePoint (Microsoft app registration) is deferred; `OneDriveLinkReader` only supports shared links and returns the plain-English sign-in message when Microsoft serves a sign-in page.
 - 2026-12-15: `GoogleSheetsServiceAccountReader` signs RS256 JWTs with OpenSSL directly (no Google SDK), caches access tokens with a 60-second safety window, and reads `values.get` for a tab/range.
 - 2026-12-15: `RestJsonReader` supports GET only and routes every paginated URL through `UrlReader::validate_url()`, refusing non-HTTPS and private/LAN addresses (cap: 20 pages, 5000 records).
+- 2026-12-15: The PHPStan Composer script uses a 1G memory limit; the new reader classes exhausted 512M in local and GitHub CI analysis.

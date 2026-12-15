@@ -39,7 +39,7 @@
 	"scripts": {
 		"lint": "phpcs",
 		"compat": "phpcs --standard=PHPCompatibilityWP --runtime-set testVersion 7.4- src",
-		"stan": "phpstan analyse --memory-limit=512M",
+		"stan": "phpstan analyse --memory-limit=1G",
 		"test": [
 			"@test:unit",
 			"@test:integration"
