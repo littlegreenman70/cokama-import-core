@@ -34,11 +34,11 @@
 		config.interval = Math.max(15, parseInt(config.interval, 10) || 60);
 		config.labels = extend(
 			{
-				updated: 'Last updated %s',
-				error: 'Could not refresh this table.',
-				stale: 'Showing the last good data.',
-				up: 'Up',
-				down: 'Down'
+				updated: '',
+				error: '',
+				stale: '',
+				up: '',
+				down: ''
 			},
 			config.labels || {}
 		);

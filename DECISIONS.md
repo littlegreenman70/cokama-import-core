@@ -40,3 +40,4 @@ One line per judgement call, with the reason.
 - 2026-12-15: `GoogleSheetsServiceAccountReader` signs RS256 JWTs with OpenSSL directly (no Google SDK), caches access tokens with a 60-second safety window, and reads `values.get` for a tab/range.
 - 2026-12-15: `RestJsonReader` supports GET only and routes every paginated URL through `UrlReader::validate_url()`, refusing non-HTTPS and private/LAN addresses (cap: 20 pages, 5000 records).
 - 2026-12-15: The PHPStan Composer script uses a 1G memory limit; the new reader classes exhausted 512M in local and GitHub CI analysis.
+- 2026-12-15: Prompt 14: core strings resolve through `Strings::get()`/`Strings::format()` with the consuming plugin text domain; shared terminology and EU Regulation 1169/2011 allergen names live in `languages/GLOSSARY.md`. Draft translations carry `X-Generator: Cokama draft` and need a native speaker review; Irish (ga_IE) is not in v1.

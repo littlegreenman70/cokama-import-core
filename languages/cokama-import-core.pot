@@ -1,0 +1,853 @@
+# Cokama Import Core translation template.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Import Core 1.2.21\n"
+"Report-Msgid-Bugs-To: https://cokama.com/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-15T00:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: Cokama draft\n"
+"X-Domain: cokama-import-core\n"
+
+#: src/Frontend/Assets.php:45
+#, php-format
+msgid "Last updated %s"
+msgstr ""
+
+#: src/Frontend/Assets.php:46
+msgid "Could not refresh this table."
+msgstr ""
+
+#: src/Frontend/Assets.php:47
+msgid "Showing the last good data."
+msgstr ""
+
+#: src/Frontend/Assets.php:48
+msgid "Up"
+msgstr ""
+
+#: src/Frontend/Assets.php:49
+msgid "Down"
+msgstr ""
+
+#: src/Frontend/Assets.php:74
+#, php-format
+msgid "Front-end asset not found: %s"
+msgstr ""
+
+#: src/Frontend/Assets.php:104
+msgid ""
+"Could not build the front-end asset URL. Pass the plugin main file to "
+"Assets::enqueue()."
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:151
+msgid "Text"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:152
+msgid "Number"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:153
+msgid "Money"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:154
+msgid "Percentage"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:155
+msgid "Date"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:156
+msgid "Time"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:157
+msgid "Day and time"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:158
+msgid "Duration"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:159
+msgid "Phone"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:160
+msgid "Email"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:161
+msgid "Link"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:162
+msgid "Long text"
+msgstr ""
+
+#: src/Mapping/ColumnTypes.php:163
+msgid "Yes or no"
+msgstr ""
+
+#: src/Mapping/FieldMap.php:42
+msgid "Every mapped column needs a key."
+msgstr ""
+
+#: src/Mapping/RowFilter.php:326
+msgid "Every filter rule needs a column and an operator."
+msgstr ""
+
+#: src/Mapping/RowFilter.php:331
+#, php-format
+msgid "Unknown filter operator: %s"
+msgstr ""
+
+#: src/Model/Range.php:71
+msgid "The range is empty."
+msgstr ""
+
+#: src/Model/Range.php:75
+msgid "Ranges must look like A1:F40."
+msgstr ""
+
+#: src/Model/Range.php:89
+msgid "The range end must come after its start."
+msgstr ""
+
+#: src/Model/Source.php:123
+msgid "A source id is required."
+msgstr ""
+
+#: src/Model/Source.php:126
+msgid "Source ids may only contain letters, numbers, hyphens and underscores."
+msgstr ""
+
+#: src/Model/Source.php:129
+msgid "A source type is required."
+msgstr ""
+
+#: src/Model/TableData.php:146
+#, php-format
+msgid "Unsupported table data schema: %s"
+msgstr ""
+
+#: src/Model/TableData.php:485
+msgid "imported_at must be a UTC timestamp such as 2026-12-13T15:00:00Z."
+msgstr ""
+
+#: src/Model/TableData.php:500
+msgid "columns must be a list."
+msgstr ""
+
+#: src/Model/TableData.php:507
+msgid "Every column needs a key."
+msgstr ""
+
+#: src/Model/TableData.php:512
+#, php-format
+msgid "Duplicate column key: %s"
+msgstr ""
+
+#: src/Model/TableData.php:537
+msgid "styles must be a dictionary."
+msgstr ""
+
+#: src/Model/TableData.php:544
+msgid "Style ids must look like s1."
+msgstr ""
+
+#: src/Model/TableData.php:547
+#, php-format
+msgid "Style %s must be an array."
+msgstr ""
+
+#: src/Model/TableData.php:565
+msgid "rows must be a list."
+msgstr ""
+
+#: src/Model/TableData.php:571
+msgid "Every row must be a list of cells."
+msgstr ""
+
+#: src/Model/TableData.php:574
+msgid "A row has more cells than there are columns."
+msgstr ""
+
+#: src/Model/TableData.php:602
+msgid "Cell values must be finite."
+msgstr ""
+
+#: src/Model/TableData.php:605
+msgid "Cell values must be strings, numbers, booleans or null."
+msgstr ""
+
+#: src/Model/TableData.php:617
+msgid "Cell style ids must look like s1."
+msgstr ""
+
+#: src/Model/TableData.php:736
+#, php-format
+msgid "This table has %1$d columns; the limit is %2$d."
+msgstr ""
+
+#: src/Model/TableData.php:743
+#, php-format
+msgid "This table has %1$d cells; the limit is %2$d."
+msgstr ""
+
+#: src/Model/TableData.php:749
+#, php-format
+msgid ""
+"This table uses %1$d distinct styles; the limit is %2$d. Turn off \"keep "
+"styles\" to import it."
+msgstr ""
+
+#: src/Reader/FileTypeDetector.php:41
+msgid "The file is empty."
+msgstr ""
+
+#: src/Reader/FileTypeDetector.php:50
+#, php-format
+msgid ""
+"The file%s is a ZIP archive but not a spreadsheet. Upload an XLSX or ODS "
+"file."
+msgstr ""
+
+#: src/Reader/FileTypeDetector.php:61
+#, php-format
+msgid "The file%s is not a spreadsheet, CSV or JSON file."
+msgstr ""
+
+#: src/Reader/FileTypeDetector.php:66
+#, php-format
+msgid "The file%s is empty."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:62
+msgid "Paste the Google Sheet link."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:69
+msgid "That does not look like a Google Sheets link."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:75
+msgid "That is not a docs.google.com Google Sheets link."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:78
+msgid ""
+"That link does not point to a Google Sheet. Copy the address from the "
+"browser bar while the sheet is open."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:224
+msgid ""
+"This Google Sheet is private. Set sharing to \"Anyone with the link can "
+"view\", or add a Google service account."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:227
+#: src/Reader/GoogleSheetsServiceAccountReader.php:214
+#, php-format
+msgid "Google Sheets answered with HTTP %s."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:230
+#, php-format
+msgid "This Google Sheet is larger than the %s MB import limit."
+msgstr ""
+
+#: src/Reader/GoogleSheetsLinkReader.php:233
+msgid "The Google Sheet returned an empty file."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:72
+#: src/Reader/GoogleSheetsServiceAccountReader.php:114
+msgid "The Google service account key needs client_email and private_key."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:76
+msgid "The Google service account private key could not be read."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:96
+msgid "The Google service account JWT could not be signed."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:126
+msgid "The HTTP client cannot request a Google access token."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:147
+msgid ""
+"Google refused the service account key. Check that the key is active and the "
+"Sheets API is enabled."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:151
+msgid "Google did not return an access token for this service account."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:177
+msgid "Paste the full Google service account JSON key."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:185
+msgid "Paste the Google Sheet link or its spreadsheet id."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:211
+#, php-format
+msgid ""
+"This Google Sheet was not shared with the service account. Share it as "
+"Viewer with %s."
+msgstr ""
+
+#: src/Reader/GoogleSheetsServiceAccountReader.php:218
+msgid "The Google Sheet returned no rows for that tab and range."
+msgstr ""
+
+#: src/Reader/JsonReader.php:130
+msgid "This JSON source has no content."
+msgstr ""
+
+#: src/Reader/JsonReader.php:144
+#, php-format
+msgid "This feed is not valid JSON: %s"
+msgstr ""
+
+#: src/Reader/JsonReader.php:148
+msgid "This feed is empty JSON."
+msgstr ""
+
+#: src/Reader/JsonReader.php:155
+#, php-format
+msgid "The JSON path \"%s\" was not found in the feed."
+msgstr ""
+
+#: src/Reader/JsonReader.php:162
+msgid "The selected JSON value must be an object or a list."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:70
+msgid "Enter a SELECT query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:73
+msgid "The query contains an invalid character."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:76 src/Reader/MySqlReader.php:497
+msgid "Semicolons are not allowed in a database query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:81
+msgid "Only a single SELECT or WITH ... SELECT query is allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:84
+msgid "A WITH query must contain a SELECT."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:87
+msgid "INTO is not allowed in a read-only query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:88
+msgid "FOR UPDATE is not allowed in a read-only query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:89
+msgid "FOR SHARE is not allowed in a read-only query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:90
+msgid "LOCK is not allowed in a read-only query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:91
+msgid "OUTFILE is not allowed in a read-only query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:92
+msgid "DUMPFILE is not allowed in a read-only query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:93 src/Reader/MySqlReader.php:94
+#: src/Reader/MySqlReader.php:95 src/Reader/MySqlReader.php:96
+#: src/Reader/MySqlReader.php:97 src/Reader/MySqlReader.php:98
+#: src/Reader/MySqlReader.php:99 src/Reader/MySqlReader.php:100
+#: src/Reader/MySqlReader.php:101 src/Reader/MySqlReader.php:102
+#: src/Reader/MySqlReader.php:103 src/Reader/MySqlReader.php:104
+#: src/Reader/MySqlReader.php:105 src/Reader/MySqlReader.php:106
+#: src/Reader/MySqlReader.php:107 src/Reader/MySqlReader.php:108
+msgid "Only SELECT queries are allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:109
+msgid "LOAD_FILE is not allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:110
+msgid "SLEEP is not allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:111
+msgid "BENCHMARK is not allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:112
+msgid "GET_LOCK is not allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:113
+msgid "RELEASE_LOCK is not allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:114
+msgid "PREPARE is not allowed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:136
+msgid "The site database prefix contains unexpected characters."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:183
+msgid "The site database tables could not be listed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:200 src/Reader/MySqlReader.php:260
+msgid "That table is not in this site's database."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:206
+msgid "The table columns could not be read."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:229
+msgid "Only site administrators can read the site database."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:232
+msgid "Database SQL sources are switched off on this site."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:256
+msgid "Choose a table from this site's database."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:278
+#, php-format
+msgid "The column \"%s\" is not in that table."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:315 src/Reader/MySqlReader.php:322
+#, php-format
+msgid "The database query failed: %s"
+msgstr ""
+
+#: src/Reader/MySqlReader.php:344
+msgid "The database query failed."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:415
+msgid "The site database is not available."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:500 src/Reader/MySqlReader.php:503
+#: src/Reader/MySqlReader.php:506
+msgid "Comments are not allowed in a database query."
+msgstr ""
+
+#: src/Reader/MySqlReader.php:511
+msgid "The query has an unclosed quote."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:61
+msgid "Paste the OneDrive or SharePoint link."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:68
+msgid "That does not look like a OneDrive or SharePoint link."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:73
+msgid "Use the https:// OneDrive or SharePoint link."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:84
+msgid "Only 1drv.ms, onedrive.live.com and SharePoint links are accepted."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:158 src/Reader/OneDriveLinkReader.php:174
+msgid ""
+"This link needs a Microsoft sign-in. Set the file to 'Anyone with the link "
+"can view', or use a CSV export."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:161
+#, php-format
+msgid "OneDrive answered with HTTP %s."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:164 src/Reader/SpreadsheetReader.php:143
+#, php-format
+msgid "This file is larger than the %s MB import limit."
+msgstr ""
+
+#: src/Reader/OneDriveLinkReader.php:167
+msgid "The OneDrive link returned an empty file."
+msgstr ""
+
+#: src/Reader/ReaderFactory.php:63
+#, php-format
+msgid "There is no reader for the source type \"%s\"."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:72
+msgid "Enter the API URL."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:76
+msgid "Choose a supported pagination mode."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:136
+msgid "The API response is larger than the import limit."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:140
+msgid "The API did not return valid JSON."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:143
+msgid "The API returned JSON that is not a list of records."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:163
+#, php-format
+msgid "The API returned more than %d records; narrow the query."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:255
+#, php-format
+msgid "The API answered with HTTP %s."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:258
+#, php-format
+msgid "The API response is larger than the %s MB import limit."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:261
+msgid "The API returned an empty response."
+msgstr ""
+
+#: src/Reader/RestJsonReader.php:338
+#, php-format
+msgid "The JSON path \"%s\" was not found in the API response."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:58
+msgid "This file looks like JSON. Use the JSON source type."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:85
+msgid ""
+"Reading XLSX, XLS and ODS files needs the spreadsheet engine, which this "
+"plugin does not include. Upload a CSV file instead."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:130
+msgid "The file could not be read."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:134
+msgid "This source has no file or content."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:176
+msgid "The CSV file could not be opened."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:191
+#, php-format
+msgid "This CSV has more than %1$d columns; the limit is %2$d."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:196
+#, php-format
+msgid "This CSV has more than %1$d cells; the limit is %2$d."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:269
+#, php-format
+msgid "The spreadsheet could not be read: %s"
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:277
+#, php-format
+msgid "There is no sheet called \"%s\" in this file."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:293
+#, php-format
+msgid "This sheet has more than %1$d cells; the limit is %2$d."
+msgstr ""
+
+#: src/Reader/SpreadsheetReader.php:627
+#, php-format
+msgid "The file type \"%s\" needs a different reader."
+msgstr ""
+
+#: src/Reader/UrlReader.php:117
+#, php-format
+msgid "The feed answered with HTTP %d."
+msgstr ""
+
+#: src/Reader/UrlReader.php:123
+#, php-format
+msgid "The feed is larger than the %s MB import limit."
+msgstr ""
+
+#: src/Reader/UrlReader.php:126
+msgid "The feed returned an empty response."
+msgstr ""
+
+#: src/Reader/UrlReader.php:183
+msgid "This source has no URL."
+msgstr ""
+
+#: src/Reader/UrlReader.php:188
+msgid "That does not look like a web address."
+msgstr ""
+
+#: src/Reader/UrlReader.php:191
+msgid "Web addresses with a username or password are not allowed."
+msgstr ""
+
+#: src/Reader/UrlReader.php:196
+msgid "Only http and https links can be imported."
+msgstr ""
+
+#: src/Reader/UrlReader.php:204
+msgid "Use an https link. Plain http is refused unless the site allows it."
+msgstr ""
+
+#: src/Reader/UrlReader.php:210 src/Reader/UrlReader.php:230
+msgid "Private and local addresses cannot be imported."
+msgstr ""
+
+#: src/Reader/WpHttpClient.php:31
+msgid "The URL reader needs WordPress to be loaded."
+msgstr ""
+
+#: src/Reader/WpHttpClient.php:36
+#, php-format
+msgid "The feed could not be reached: %s"
+msgstr ""
+
+#: src/Reader/WpHttpClient.php:61
+msgid "The REST reader needs WordPress to be loaded."
+msgstr ""
+
+#: src/Reader/WpHttpClient.php:66
+msgid "The sign-in service could not be reached."
+msgstr ""
+
+#: src/Rest/Routes.php:66
+msgid "This table is not published."
+msgstr ""
+
+#: src/Rest/Routes.php:83 src/Rest/Routes.php:88
+msgid "Unknown table."
+msgstr ""
+
+#: src/Schedule/CronHealth.php:70
+msgid "WP-Cron is off and a server cron is reaching the imports."
+msgstr ""
+
+#: src/Schedule/CronHealth.php:72
+msgid ""
+"WP-Cron is off and no server cron has reached the imports yet. Add the "
+"server cron line below."
+msgstr ""
+
+#: src/Schedule/CronHealth.php:74
+msgid "Imports are running through WP-Cron."
+msgstr ""
+
+#: src/Schedule/CronHealth.php:76
+msgid ""
+"No import has run yet. WP-Cron only runs when the site gets a page view; add "
+"a server cron for reliability."
+msgstr ""
+
+#: src/Schedule/CronHealth.php:78
+msgid ""
+"WP-Cron has not run an import recently. Low-traffic sites should add the "
+"server cron line below."
+msgstr ""
+
+#: src/Schedule/Scheduler.php:67
+msgid "Every minute"
+msgstr ""
+
+#: src/Schedule/Scheduler.php:68
+msgid "Every 2 minutes"
+msgstr ""
+
+#: src/Schedule/Scheduler.php:69
+msgid "Every 5 minutes"
+msgstr ""
+
+#: src/Schedule/Scheduler.php:70
+msgid "Every 15 minutes"
+msgstr ""
+
+#: src/Schedule/Scheduler.php:71
+msgid "Every 30 minutes"
+msgstr ""
+
+#: src/Schedule/Scheduler.php:72
+msgid "Hourly"
+msgstr ""
+
+#: src/Schedule/Scheduler.php:73
+msgid "Daily"
+msgstr ""
+
+#: src/Storage/Alert.php:164
+#, php-format
+msgid "Import recovered: %s"
+msgstr ""
+
+#: src/Storage/Alert.php:165
+#, php-format
+msgid ""
+"The import \"%1$s\" is working again.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+
+#: src/Storage/Alert.php:167
+#, php-format
+msgid "Import failed: %s"
+msgstr ""
+
+#: src/Storage/Alert.php:168
+#, php-format
+msgid ""
+"The import \"%1$s\" has stopped working. The last good data is still on the "
+"site.\n"
+"\n"
+"%2$s\n"
+msgstr ""
+
+#: src/Storage/Cache.php:258
+#, php-format
+msgid "Unsupported cached table schema: %d"
+msgstr ""
+
+#: src/Storage/Cache.php:359
+msgid "This table could not be saved because it contains invalid text."
+msgstr ""
+
+#: src/Storage/Cache.php:375
+msgid "Stored table data is corrupt."
+msgstr ""
+
+#: src/Storage/Store.php:37
+msgid ""
+"Storage prefixes may only contain lowercase letters, numbers and underscores "
+"(up to 40 characters)."
+msgstr ""
+
+#: src/Style/StyleRegistry.php:100
+#, php-format
+msgid ""
+"This sheet uses more than %d distinct cell styles. Turn off \"keep styles\" "
+"to import it."
+msgstr ""
+
+#: src/Support/SecretBox.php:38
+msgid "The secret could not be encrypted."
+msgstr ""
+
+#: src/Support/SecretBox.php:56 src/Support/SecretBox.php:62
+msgid "The stored secret could not be read."
+msgstr ""
+
+#: src/Support/SecretBox.php:67 src/Support/SecretBox.php:71
+msgid "The stored secret could not be read on this site."
+msgstr ""
+
+#: src/Support/SecretBox.php:97
+msgid ""
+"The site secret keys are not configured, so keys cannot be stored securely."
+msgstr ""
+
+#: src/Support/TempFile.php:32
+msgid "Could not create a temporary file for the upload."
+msgstr ""
+
+#: src/Support/TempFile.php:37
+msgid "Could not write the temporary upload file."
+msgstr ""
+
+#: src/Sync/Importer.php:106
+msgid "The feed returned no rows."
+msgstr ""
+
+#: src/Sync/Importer.php:110
+msgid "The feed columns changed. The last good data is still shown."
+msgstr ""
+
+#: src/Theme/Theme.php:51
+msgid "Clean"
+msgstr ""
+
+#: src/Theme/Theme.php:80
+msgid "Minimal"
+msgstr ""
+
+#: src/Theme/Theme.php:109
+msgid "Striped"
+msgstr ""
+
+#: src/Theme/Theme.php:138
+msgid "Bold"
+msgstr ""
+
+#: src/Theme/Theme.php:167
+msgid "Dark"
+msgstr ""
+
+#: src/Theme/Theme.php:196
+msgid "Soft cards"
+msgstr ""
+
+#. translators: 1: colour pair name, 2: theme name.
+#: src/Theme/Theme.php:483
+#, php-format
+msgid ""
+"The %1$s in the %2$s theme is hard to read. Choose a darker or lighter "
+"accent colour."
+msgstr ""
+
+#. translators: 1: theme name.
+#: src/Theme/Theme.php:499
+#, php-format
+msgid ""
+"The accent colour is too pale to read as a heading in the %s theme. Choose a "
+"darker colour."
+msgstr ""

@@ -50,3 +50,9 @@
 - Facade readers (`GoogleSheetsReader`, `OneDriveReader`, `DatabaseReader`, `RestReader`) now delegate to the real readers.
 - Unit suite: 308 tests / 658 assertions passing; lint, compat (7.4), PHPStan and check-suppressions clean.
 - Next: rebundle core into Spreadsheet Tables and Pro 1.2.21.
+
+## Prompt 14
+
+- Done: all core user-facing strings go through `Strings::get()`/`Strings::format()` with the consuming plugin text domain; added the shared glossary (`languages/GLOSSARY.md`), `bin/check-i18n.sh`, `bin/build-i18n.sh` and `composer i18n`.
+- Done: core `.pot` and draft translation catalog prepared for bundling into the eight plugins (de_DE, fr_FR, es_ES, it_IT, nl_NL, 100% drafted, marked Cokama draft).
+- Next for nightly review: full checks and verification of bundled core strings in each plugin's POT.

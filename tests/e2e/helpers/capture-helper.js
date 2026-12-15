@@ -68,7 +68,7 @@ async function assertNoLicenceBar(page, label = '') {
 					continue;
 				}
 				checkedTextNodes += 1;
-				if (/Activate Your License|Activate your license/i.test(text)) {
+				if (/Activate Your License|Activate your license|Sidebar Primary does not have any widget assigned/i.test(text)) {
 					badText.push(text.slice(0, 160));
 				}
 			}

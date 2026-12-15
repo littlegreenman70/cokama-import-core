@@ -10,6 +10,7 @@ namespace Cokama\Import\Mapping;
 use Cokama\Import\Exception\ImportException;
 use Cokama\Import\Model\TableData;
 use Cokama\Import\Support\Text;
+use Cokama\Import\Support\Strings;
 
 /**
  * Filters rows with AND/OR groups.
@@ -322,12 +323,12 @@ final class RowFilter {
 	 */
 	private static function normalise_rule( $rule ) {
 		if ( ! is_array( $rule ) || ! isset( $rule['column'] ) || ! isset( $rule['operator'] ) ) {
-			throw new ImportException( 'Every filter rule needs a column and an operator.' );
+			throw new ImportException( Strings::get( 'Every filter rule needs a column and an operator.' ) );
 		}
 
 		$operator = strtolower( (string) $rule['operator'] );
 		if ( ! in_array( $operator, self::OPERATORS, true ) ) {
-			throw new ImportException( 'Unknown filter operator: ' . $operator );
+			throw new ImportException( Strings::format( 'Unknown filter operator: %s', $operator ) );
 		}
 
 		return array(

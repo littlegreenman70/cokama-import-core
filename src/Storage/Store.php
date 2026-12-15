@@ -8,6 +8,7 @@
 namespace Cokama\Import\Storage;
 
 use Cokama\Import\Exception\ImportException;
+use Cokama\Import\Support\Strings;
 
 /**
  * Namespaces every option and table with the plugin's prefix.
@@ -33,7 +34,7 @@ final class Store {
 	public function __construct( $prefix ) {
 		$prefix = strtolower( (string) $prefix );
 		if ( '' === $prefix || strlen( $prefix ) > 40 || ! preg_match( '/^[a-z0-9_]+$/', $prefix ) ) {
-			throw new ImportException( 'Storage prefixes may only contain lowercase letters, numbers and underscores (up to 40 characters).' );
+			throw new ImportException( Strings::get( 'Storage prefixes may only contain lowercase letters, numbers and underscores (up to 40 characters).' ) );
 		}
 
 		$this->prefix = $prefix;

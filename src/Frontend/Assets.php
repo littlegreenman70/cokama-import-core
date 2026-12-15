@@ -71,7 +71,7 @@ final class Assets {
 		$root     = dirname( __DIR__, 2 );
 		$absolute = realpath( $root . '/' . ltrim( (string) $relative, '/' ) );
 		if ( false === $absolute ) {
-			throw new ImportException( 'Front-end asset not found: ' . $relative );
+			throw new ImportException( Strings::format( 'Front-end asset not found: %s', $relative ) );
 		}
 
 		if ( null !== $plugin_file && '' !== $plugin_file ) {
@@ -101,7 +101,7 @@ final class Assets {
 			}
 		}
 
-		throw new ImportException( 'Could not build the front-end asset URL. Pass the plugin main file to Assets::enqueue().' );
+		throw new ImportException( Strings::get( 'Could not build the front-end asset URL. Pass the plugin main file to Assets::enqueue().' ) );
 	}
 
 	/**

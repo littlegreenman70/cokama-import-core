@@ -10,6 +10,7 @@ namespace Cokama\Import\Reader;
 use Cokama\Import\Exception\ImportException;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Support\TempFile;
+use Cokama\Import\Support\Strings;
 
 /**
  * Detects the real file type from bytes, never from the extension.
@@ -37,7 +38,7 @@ final class FileTypeDetector {
 	public static function detect( $bytes, $name = null ) {
 		$bytes = (string) $bytes;
 		if ( '' === $bytes ) {
-			throw new ImportException( 'The file is empty.' );
+			throw new ImportException( Strings::get( 'The file is empty.' ) );
 		}
 
 		$label = null !== $name && '' !== $name ? ' "' . $name . '"' : '';
@@ -46,7 +47,7 @@ final class FileTypeDetector {
 		if ( 0 === strpos( $head, "PK\x03\x04" ) ) {
 			$type = self::zip_type( $bytes );
 			if ( null === $type ) {
-				throw new ImportException( 'The file' . $label . ' is a ZIP archive but not a spreadsheet. Upload an XLSX or ODS file.' );
+				throw new ImportException( Strings::format( 'The file%s is a ZIP archive but not a spreadsheet. Upload an XLSX or ODS file.', $label ) );
 			}
 
 			return $type;
@@ -57,12 +58,12 @@ final class FileTypeDetector {
 		}
 
 		if ( false !== strpos( $head, "\x00" ) ) {
-			throw new ImportException( 'The file' . $label . ' is not a spreadsheet, CSV or JSON file.' );
+			throw new ImportException( Strings::format( 'The file%s is not a spreadsheet, CSV or JSON file.', $label ) );
 		}
 
 		$text = ltrim( TextSniffer::to_utf8( $head ) );
 		if ( '' === $text ) {
-			throw new ImportException( 'The file' . $label . ' is empty.' );
+			throw new ImportException( Strings::format( 'The file%s is empty.', $label ) );
 		}
 
 		$first = substr( $text, 0, 1 );

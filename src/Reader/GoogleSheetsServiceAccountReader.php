@@ -11,6 +11,7 @@ use Cokama\Import\Exception\ImportException;
 use Cokama\Import\Model\ReadOptions;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
+use Cokama\Import\Support\Strings;
 
 /**
  * Reads a private Google Sheet through the Sheets API using a service account.
@@ -68,11 +69,11 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 	public static function jwt( array $account, $now = 0 ) {
 		$now = $now > 0 ? (int) $now : time();
 		if ( empty( $account['client_email'] ) || empty( $account['private_key'] ) ) {
-			throw new ImportException( 'The Google service account key needs client_email and private_key.' );
+			throw new ImportException( Strings::get( 'The Google service account key needs client_email and private_key.' ) );
 		}
 		$private_key = openssl_pkey_get_private( (string) $account['private_key'] );
 		if ( false === $private_key ) {
-			throw new ImportException( 'The Google service account private key could not be read.' );
+			throw new ImportException( Strings::get( 'The Google service account private key could not be read.' ) );
 		}
 		$header    = array(
 			'alg' => 'RS256',
@@ -92,7 +93,7 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 		$unsigned  = implode( '.', $segments );
 		$signature = '';
 		if ( ! openssl_sign( $unsigned, $signature, $private_key, OPENSSL_ALGO_SHA256 ) ) {
-			throw new ImportException( 'The Google service account JWT could not be signed.' );
+			throw new ImportException( Strings::get( 'The Google service account JWT could not be signed.' ) );
 		}
 
 		return $unsigned . '.' . self::base64url( $signature );
@@ -110,7 +111,7 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 	public function token( array $account, $now = 0, $force = false ) {
 		$now = $now > 0 ? (int) $now : time();
 		if ( empty( $account['client_email'] ) || empty( $account['private_key'] ) ) {
-			throw new ImportException( 'The Google service account key needs client_email and private_key.' );
+			throw new ImportException( Strings::get( 'The Google service account key needs client_email and private_key.' ) );
 		}
 		$key = self::cache_key( (string) $account['client_email'], (string) $account['private_key'] );
 		if ( ! $force ) {
@@ -122,7 +123,7 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 
 		$jwt = self::jwt( $account, $now );
 		if ( ! method_exists( $this->client, 'post' ) ) {
-			throw new ImportException( 'The HTTP client cannot request a Google access token.' );
+			throw new ImportException( Strings::get( 'The HTTP client cannot request a Google access token.' ) );
 		}
 		$response = $this->client->post(
 			self::TOKEN_URL,
@@ -143,11 +144,11 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 		$code     = (int) $response['code'];
 		$body     = (string) $response['body'];
 		if ( $code < 200 || $code > 299 ) {
-			throw new ImportException( 'Google refused the service account key. Check that the key is active and the Sheets API is enabled.' );
+			throw new ImportException( Strings::get( 'Google refused the service account key. Check that the key is active and the Sheets API is enabled.' ) );
 		}
 		$data = json_decode( $body, true );
 		if ( ! is_array( $data ) || empty( $data['access_token'] ) ) {
-			throw new ImportException( 'Google did not return an access token for this service account.' );
+			throw new ImportException( Strings::get( 'Google did not return an access token for this service account.' ) );
 		}
 		$expires_in = isset( $data['expires_in'] ) ? max( 60, (int) $data['expires_in'] ) : 3600;
 		$entry      = array(
@@ -173,7 +174,7 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 			$account = json_decode( $account, true );
 		}
 		if ( ! is_array( $account ) || empty( $account['client_email'] ) || empty( $account['private_key'] ) ) {
-			throw new ImportException( 'Paste the full Google service account JSON key.' );
+			throw new ImportException( Strings::get( 'Paste the full Google service account JSON key.' ) );
 		}
 		$id = (string) $source->option( 'spreadsheet_id', '' );
 		if ( '' === $id && '' !== (string) $source->url() ) {
@@ -181,7 +182,7 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 			$id     = (string) $parsed['id'];
 		}
 		if ( '' === $id || ! preg_match( '/^[A-Za-z0-9_-]{10,}$/', $id ) ) {
-			throw new ImportException( 'Paste the Google Sheet link or its spreadsheet id.' );
+			throw new ImportException( Strings::get( 'Paste the Google Sheet link or its spreadsheet id.' ) );
 		}
 		$sheet = (string) $source->sheet();
 		if ( '' === $sheet ) {
@@ -207,14 +208,14 @@ final class GoogleSheetsServiceAccountReader implements ReaderInterface {
 		}
 		$code = (int) $response['code'];
 		if ( 403 === $code || 404 === $code ) {
-			throw new ImportException( 'This Google Sheet was not shared with the service account. Share it as Viewer with ' . (string) $account['client_email'] . '.' );
+			throw new ImportException( Strings::format( 'This Google Sheet was not shared with the service account. Share it as Viewer with %s.', (string) $account['client_email'] ) );
 		}
 		if ( $code < 200 || $code > 299 ) {
-			throw new ImportException( 'Google Sheets answered with HTTP ' . $code . '.' );
+			throw new ImportException( Strings::format( 'Google Sheets answered with HTTP %s.', $code ) );
 		}
 		$data = json_decode( isset( $response['body'] ) ? (string) $response['body'] : '', true );
 		if ( ! is_array( $data ) || ! isset( $data['values'] ) || ! is_array( $data['values'] ) ) {
-			throw new ImportException( 'The Google Sheet returned no rows for that tab and range.' );
+			throw new ImportException( Strings::get( 'The Google Sheet returned no rows for that tab and range.' ) );
 		}
 		$matrix = array();
 		foreach ( $data['values'] as $row ) {

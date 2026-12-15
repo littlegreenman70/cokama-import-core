@@ -11,6 +11,7 @@ use Cokama\Import\Exception\ImportException;
 use Cokama\Import\Support\Json;
 use PhpOffice\PhpSpreadsheet\Cell\Cell as SpreadsheetCell;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Cokama\Import\Support\Strings;
 
 /**
  * Turns cell styling into a small, de-duplicated style dictionary.
@@ -95,7 +96,7 @@ final class StyleRegistry {
 
 		if ( count( $this->styles ) >= $this->max_styles ) {
 			throw new ImportException(
-				sprintf(
+				Strings::format(
 					'This sheet uses more than %d distinct cell styles. Turn off "keep styles" to import it.',
 					$this->max_styles
 				)

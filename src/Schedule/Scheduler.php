@@ -8,6 +8,7 @@
 namespace Cokama\Import\Schedule;
 
 use Cokama\Import\Storage\Store;
+use Cokama\Import\Support\Strings;
 
 /**
  * Registers cron intervals and one event per source.
@@ -62,10 +63,19 @@ final class Scheduler {
 	 * @return array<mixed>
 	 */
 	public static function intervals() {
+		$labels    = array(
+			'1'      => Strings::get( 'Every minute' ),
+			'2'      => Strings::get( 'Every 2 minutes' ),
+			'5'      => Strings::get( 'Every 5 minutes' ),
+			'15'     => Strings::get( 'Every 15 minutes' ),
+			'30'     => Strings::get( 'Every 30 minutes' ),
+			'hourly' => Strings::get( 'Hourly' ),
+			'daily'  => Strings::get( 'Daily' ),
+		);
 		$intervals = array();
 		foreach ( self::INTERVALS as $key => $details ) {
 			$intervals[ $key ] = array(
-				'label'   => $details[0],
+				'label'   => isset( $labels[ $key ] ) ? $labels[ $key ] : $details[0],
 				'seconds' => $details[1],
 			);
 		}

@@ -45,7 +45,8 @@
 			"@test:integration"
 		],
 		"test:unit": "KIC_TESTSUITE=unit phpunit --testsuite unit",
-		"test:integration": "KIC_TESTSUITE=integration phpunit --testsuite integration"
+		"test:integration": "KIC_TESTSUITE=integration phpunit --testsuite integration",
+		"i18n": "bash bin/build-i18n.sh"
 	},
 	"config": {
 		"allow-plugins": {

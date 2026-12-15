@@ -8,6 +8,7 @@
 namespace Cokama\Import\Model;
 
 use Cokama\Import\Exception\ImportException;
+use Cokama\Import\Support\Strings;
 
 /**
  * Describes where a table comes from.
@@ -119,13 +120,13 @@ final class Source {
 		$this->options = isset( $args['options'] ) && is_array( $args['options'] ) ? $args['options'] : array();
 
 		if ( '' === $this->id ) {
-			throw new ImportException( 'A source id is required.' );
+			throw new ImportException( Strings::get( 'A source id is required.' ) );
 		}
 		if ( ! preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $this->id ) ) {
-			throw new ImportException( 'Source ids may only contain letters, numbers, hyphens and underscores.' );
+			throw new ImportException( Strings::get( 'Source ids may only contain letters, numbers, hyphens and underscores.' ) );
 		}
 		if ( '' === $this->type ) {
-			throw new ImportException( 'A source type is required.' );
+			throw new ImportException( Strings::get( 'A source type is required.' ) );
 		}
 		if ( '' === $this->name ) {
 			$this->name = $this->id;

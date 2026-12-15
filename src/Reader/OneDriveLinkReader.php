@@ -12,6 +12,7 @@ use Cokama\Import\Model\ReadOptions;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
 use Cokama\Import\Support\Url;
+use Cokama\Import\Support\Strings;
 
 /**
  * Reads a OneDrive or SharePoint share link as XLSX or CSV.
@@ -21,8 +22,6 @@ use Cokama\Import\Support\Url;
  * in plain English how to share the file publicly or export a CSV.
  */
 final class OneDriveLinkReader implements ReaderInterface {
-
-	const SIGN_IN_MESSAGE = "This link needs a Microsoft sign-in. Set the file to 'Anyone with the link can view', or use a CSV export.";
 
 	/**
 	 * HTTP client.
@@ -59,19 +58,19 @@ final class OneDriveLinkReader implements ReaderInterface {
 	public static function parse_link( $url ) {
 		$url = trim( (string) $url );
 		if ( '' === $url ) {
-			throw new ImportException( 'Paste the OneDrive or SharePoint link.' );
+			throw new ImportException( Strings::get( 'Paste the OneDrive or SharePoint link.' ) );
 		}
 		if ( ! preg_match( '#^https?://#i', $url ) ) {
 			$url = 'https://' . ltrim( $url, '/' );
 		}
 		$parts = Url::parts( $url );
 		if ( ! is_array( $parts ) ) {
-			throw new ImportException( 'That does not look like a OneDrive or SharePoint link.' );
+			throw new ImportException( Strings::get( 'That does not look like a OneDrive or SharePoint link.' ) );
 		}
 		$scheme = isset( $parts['scheme'] ) ? strtolower( (string) $parts['scheme'] ) : '';
 		$host   = isset( $parts['host'] ) ? strtolower( (string) $parts['host'] ) : '';
 		if ( 'https' !== $scheme || '' === $host ) {
-			throw new ImportException( 'Use the https:// OneDrive or SharePoint link.' );
+			throw new ImportException( Strings::get( 'Use the https:// OneDrive or SharePoint link.' ) );
 		}
 		$kind = '';
 		if ( '1drv.ms' === $host || '.1drv.ms' === substr( $host, -8 ) ) {
@@ -82,7 +81,7 @@ final class OneDriveLinkReader implements ReaderInterface {
 			$kind = 'sharepoint';
 		}
 		if ( '' === $kind ) {
-			throw new ImportException( 'Only 1drv.ms, onedrive.live.com and SharePoint links are accepted.' );
+			throw new ImportException( Strings::get( 'Only 1drv.ms, onedrive.live.com and SharePoint links are accepted.' ) );
 		}
 
 		return array(
@@ -156,23 +155,23 @@ final class OneDriveLinkReader implements ReaderInterface {
 		$code      = (int) $response['code'];
 		$body      = (string) $response['body'];
 		if ( 401 === $code || 403 === $code || $this->looks_like_sign_in( $body, $response ) ) {
-			throw new ImportException( self::SIGN_IN_MESSAGE );
+			throw new ImportException( Strings::get( "This link needs a Microsoft sign-in. Set the file to 'Anyone with the link can view', or use a CSV export." ) );
 		}
 		if ( $code < 200 || $code > 299 ) {
-			throw new ImportException( 'OneDrive answered with HTTP ' . $code . '.' );
+			throw new ImportException( Strings::format( 'OneDrive answered with HTTP %s.', $code ) );
 		}
 		if ( strlen( $body ) > $max_bytes ) {
-			throw new ImportException( sprintf( 'This file is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
+			throw new ImportException( Strings::format( 'This file is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
 		}
 		if ( '' === trim( $body ) ) {
-			throw new ImportException( 'The OneDrive link returned an empty file.' );
+			throw new ImportException( Strings::get( 'The OneDrive link returned an empty file.' ) );
 		}
 
 		$path = Url::parts( $url );
 		$name = is_array( $path ) && isset( $path['path'] ) ? basename( (string) $path['path'] ) : '';
 		$type = FileTypeDetector::detect( $body, $name );
 		if ( Source::TYPE_CSV !== $type && Source::TYPE_XLSX !== $type && Source::TYPE_XLS !== $type && Source::TYPE_ODS !== $type ) {
-			throw new ImportException( self::SIGN_IN_MESSAGE );
+			throw new ImportException( Strings::get( "This link needs a Microsoft sign-in. Set the file to 'Anyone with the link can view', or use a CSV export." ) );
 		}
 		if ( '' === $name || '.' === $name || preg_replace( '/\.[A-Za-z0-9]+$/', '', $name ) === $name ) {
 			$name = 'onedrive-file.' . $type;

@@ -15,8 +15,7 @@
 	<arg value="ps"/>
 
 	<rule ref="WordPress">
-		<!-- A library cannot own a text domain; Strings::get() translates at runtime. -->
-		<exclude name="WordPress.WP.I18n"/>
+		<!-- A library cannot own a text domain; Strings::get() translates at runtime. WP.I18n still runs so check-i18n.sh can verify no direct gettext calls bypass it. -->
 		<!-- PSR-4 / Composer classmap filenames. -->
 		<exclude name="WordPress.Files.FileName"/>
 		<!-- Property/@var blocks are documented by type; short prose is optional. -->
@@ -47,6 +46,16 @@
 			<property name="prefixes" type="array">
 				<element value="Cokama"/>
 				<element value="cokama_import"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<!-- Strings::get() is the single runtime translation wrapper; every other file must use it. -->
+		<exclude-pattern>src/Support/Strings.php</exclude-pattern>
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="cokama-import-core"/>
 			</property>
 		</properties>
 	</rule>

@@ -11,6 +11,7 @@ use Cokama\Import\Exception\ImportException;
 use Cokama\Import\Model\ReadOptions;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
+use Cokama\Import\Support\Strings;
 
 /**
  * Picks the reader for a source type.
@@ -59,7 +60,7 @@ final class ReaderFactory {
 	public function reader( Source $source ) {
 		$type = strtolower( $source->type() );
 		if ( ! isset( $this->readers[ $type ] ) ) {
-			throw new ImportException( 'There is no reader for the source type "' . $type . '".' );
+			throw new ImportException( Strings::format( 'There is no reader for the source type "%s".', $type ) );
 		}
 
 		return $this->readers[ $type ];

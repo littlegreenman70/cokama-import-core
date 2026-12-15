@@ -14,6 +14,7 @@ use Cokama\Import\Model\TableData;
 use Cokama\Import\Support\Filters;
 use Cokama\Import\Support\Url;
 use Cokama\Import\Version;
+use Cokama\Import\Support\Strings;
 
 /**
  * Fetches a CSV, XLSX or JSON file from a URL and hands it to the right reader.
@@ -113,16 +114,16 @@ final class UrlReader implements ReaderInterface {
 		);
 
 		if ( $response['code'] < 200 || $response['code'] > 299 ) {
-			throw new ImportException( 'The feed answered with HTTP ' . (int) $response['code'] . '.' );
+			throw new ImportException( Strings::format( 'The feed answered with HTTP %d.', (int) $response['code'] ) );
 		}
 
 		$body = $response['body'];
 		$source->set_bytes( strlen( $body ) );
 		if ( strlen( $body ) > $max_bytes ) {
-			throw new ImportException( sprintf( 'The feed is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
+			throw new ImportException( Strings::format( 'The feed is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
 		}
 		if ( '' === trim( $body ) ) {
-			throw new ImportException( 'The feed returned an empty response.' );
+			throw new ImportException( Strings::get( 'The feed returned an empty response.' ) );
 		}
 
 		$name = $source->name();
@@ -179,20 +180,20 @@ final class UrlReader implements ReaderInterface {
 	 */
 	public function validate_url( $url, ?ReadOptions $options = null ) {
 		if ( '' === $url ) {
-			throw new ImportException( 'This source has no URL.' );
+			throw new ImportException( Strings::get( 'This source has no URL.' ) );
 		}
 
 		$parts = Url::parts( $url );
 		if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
-			throw new ImportException( 'That does not look like a web address.' );
+			throw new ImportException( Strings::get( 'That does not look like a web address.' ) );
 		}
 		if ( isset( $parts['user'] ) || isset( $parts['pass'] ) ) {
-			throw new ImportException( 'Web addresses with a username or password are not allowed.' );
+			throw new ImportException( Strings::get( 'Web addresses with a username or password are not allowed.' ) );
 		}
 
 		$scheme = isset( $parts['scheme'] ) ? strtolower( $parts['scheme'] ) : '';
 		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) ) {
-			throw new ImportException( 'Only http and https links can be imported.' );
+			throw new ImportException( Strings::get( 'Only http and https links can be imported.' ) );
 		}
 
 		$allow_http = null !== $options && (bool) $options->get( 'allow_http', false );
@@ -200,13 +201,13 @@ final class UrlReader implements ReaderInterface {
 			$allow_http = (bool) Filters::value( 'allow_http', false );
 		}
 		if ( 'https' !== $scheme && ! $allow_http ) {
-			throw new ImportException( 'Use an https link. Plain http is refused unless the site allows it.' );
+			throw new ImportException( Strings::get( 'Use an https link. Plain http is refused unless the site allows it.' ) );
 		}
 
 		$host = strtolower( (string) $parts['host'] );
 		$host = trim( $host, '[]' );
 		if ( 'localhost' === $host || preg_match( '/\.(local|internal|lan|home|localhost)$/', $host ) ) {
-			throw new ImportException( 'Private and local addresses cannot be imported.' );
+			throw new ImportException( Strings::get( 'Private and local addresses cannot be imported.' ) );
 		}
 
 		// Deliberate opt-in for local fixture servers in tests and development.
@@ -226,7 +227,7 @@ final class UrlReader implements ReaderInterface {
 
 		foreach ( $addresses as $address ) {
 			if ( false === filter_var( $address, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
-				throw new ImportException( 'Private and local addresses cannot be imported.' );
+				throw new ImportException( Strings::get( 'Private and local addresses cannot be imported.' ) );
 			}
 		}
 	}

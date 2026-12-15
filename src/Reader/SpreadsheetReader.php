@@ -24,6 +24,7 @@ use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use PhpOffice\PhpSpreadsheet\RichText\RichText;
 use PhpOffice\PhpSpreadsheet\Style\NumberFormat;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+use Cokama\Import\Support\Strings;
 
 /**
  * Reads XLSX, XLS, ODS and CSV.
@@ -54,7 +55,7 @@ final class SpreadsheetReader implements ReaderInterface {
 		$type  = FileTypeDetector::detect( $bytes, $source->name() );
 
 		if ( Source::TYPE_JSON === $type ) {
-			throw new ImportException( 'This file looks like JSON. Use the JSON source type.' );
+			throw new ImportException( Strings::get( 'This file looks like JSON. Use the JSON source type.' ) );
 		}
 
 		if ( Source::TYPE_CSV === $type ) {
@@ -81,7 +82,7 @@ final class SpreadsheetReader implements ReaderInterface {
 			return;
 		}
 
-		throw new ImportException( 'Reading XLSX, XLS and ODS files needs the spreadsheet engine, which this plugin does not include. Upload a CSV file instead.' );
+		throw new ImportException( Strings::get( 'Reading XLSX, XLS and ODS files needs the spreadsheet engine, which this plugin does not include. Upload a CSV file instead.' ) );
 	}
 
 	/**
@@ -126,11 +127,11 @@ final class SpreadsheetReader implements ReaderInterface {
 			$bytes = $source->content();
 		} elseif ( null !== $source->path() ) {
 			if ( ! is_readable( $source->path() ) ) {
-				throw new ImportException( 'The file could not be read.' );
+				throw new ImportException( Strings::get( 'The file could not be read.' ) );
 			}
 			$bytes = (string) file_get_contents( $source->path() );
 		} else {
-			throw new ImportException( 'This source has no file or content.' );
+			throw new ImportException( Strings::get( 'This source has no file or content.' ) );
 		}
 
 		$source->set_bytes( strlen( $bytes ) );
@@ -139,7 +140,7 @@ final class SpreadsheetReader implements ReaderInterface {
 		$max_bytes = null === $max_bytes ? (int) Filters::value( 'max_source_bytes', self::DEFAULT_MAX_BYTES ) : (int) $max_bytes;
 		if ( strlen( $bytes ) > $max_bytes ) {
 			throw new ImportException(
-				sprintf( 'This file is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) )
+				Strings::format( 'This file is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) )
 			);
 		}
 
@@ -172,7 +173,7 @@ final class SpreadsheetReader implements ReaderInterface {
 		$handle = fopen( $temp, 'r' );
 		if ( false === $handle ) {
 			TempFile::delete( $temp );
-			throw new ImportException( 'The CSV file could not be opened.' );
+			throw new ImportException( Strings::get( 'The CSV file could not be opened.' ) );
 		}
 
 		$raw       = array();
@@ -187,12 +188,12 @@ final class SpreadsheetReader implements ReaderInterface {
 				$max_width = max( $max_width, $width );
 				if ( $max_width > $max_columns ) {
 					throw new ImportException(
-						sprintf( 'This CSV has more than %d columns; the limit is %d.', $max_width, $max_columns )
+						Strings::format( 'This CSV has more than %1$d columns; the limit is %2$d.', $max_width, $max_columns )
 					);
 				}
 				if ( count( $raw ) * $max_width > $max_cells ) {
 					throw new ImportException(
-						sprintf( 'This CSV has more than %d cells; the limit is %d.', count( $raw ) * $max_width, $max_cells )
+						Strings::format( 'This CSV has more than %1$d cells; the limit is %2$d.', count( $raw ) * $max_width, $max_cells )
 					);
 				}
 				$raw[] = $row;
@@ -265,7 +266,7 @@ final class SpreadsheetReader implements ReaderInterface {
 		} catch ( ImportException $exception ) {
 			throw $exception;
 		} catch ( \Exception $exception ) {
-			throw new ImportException( 'The spreadsheet could not be read: ' . $exception->getMessage() );
+			throw new ImportException( Strings::format( 'The spreadsheet could not be read: %s', $exception->getMessage() ) );
 		} finally {
 			TempFile::delete( $temp );
 		}
@@ -273,7 +274,7 @@ final class SpreadsheetReader implements ReaderInterface {
 		if ( null !== $sheet_name && '' !== $sheet_name ) {
 			$sheet = $spreadsheet->getSheetByName( $sheet_name );
 			if ( null === $sheet ) {
-				throw new ImportException( 'There is no sheet called "' . $sheet_name . '" in this file.' );
+				throw new ImportException( Strings::format( 'There is no sheet called "%s" in this file.', $sheet_name ) );
 			}
 		} else {
 			$sheet = $spreadsheet->getSheet( 0 );
@@ -289,7 +290,7 @@ final class SpreadsheetReader implements ReaderInterface {
 		$col_count = max( 0, $end_col - $min_col + 1 );
 		if ( $row_count * $col_count > $max_cells ) {
 			throw new ImportException(
-				sprintf( 'This sheet has more than %d cells; the limit is %d.', $row_count * $col_count, $max_cells )
+				Strings::format( 'This sheet has more than %1$d cells; the limit is %2$d.', $row_count * $col_count, $max_cells )
 			);
 		}
 
@@ -623,7 +624,7 @@ final class SpreadsheetReader implements ReaderInterface {
 		} elseif ( Source::TYPE_ODS === $type ) {
 			$reader = new Ods();
 		} else {
-			throw new ImportException( 'The file type "' . $type . '" needs a different reader.' );
+			throw new ImportException( Strings::format( 'The file type "%s" needs a different reader.', $type ) );
 		}
 
 		return $reader;

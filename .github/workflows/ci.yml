@@ -42,6 +42,9 @@ jobs:
       - name: Suppression audit
         run: bin/check-suppressions.sh src
 
+      - name: Translation checks
+        run: bin/check-i18n.sh
+
   tests:
     name: PHPUnit on PHP ${{ matrix.php }}
     runs-on: ubuntu-latest

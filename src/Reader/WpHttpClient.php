@@ -8,6 +8,7 @@
 namespace Cokama\Import\Reader;
 
 use Cokama\Import\Exception\ImportException;
+use Cokama\Import\Support\Strings;
 
 /**
  * Fetches URLs through wp_safe_remote_get().
@@ -27,12 +28,12 @@ final class WpHttpClient implements HttpClientInterface {
 	 */
 	public function get( $url, array $args ) {
 		if ( ! function_exists( 'wp_safe_remote_get' ) ) {
-			throw new ImportException( 'The URL reader needs WordPress to be loaded.' );
+			throw new ImportException( Strings::get( 'The URL reader needs WordPress to be loaded.' ) );
 		}
 
 		$response = wp_safe_remote_get( $url, $args );
 		if ( function_exists( 'is_wp_error' ) && is_wp_error( $response ) ) {
-			throw new ImportException( 'The feed could not be reached: ' . $response->get_error_message() );
+			throw new ImportException( Strings::format( 'The feed could not be reached: %s', $response->get_error_message() ) );
 		}
 
 		$code    = (int) wp_remote_retrieve_response_code( $response );
@@ -57,12 +58,12 @@ final class WpHttpClient implements HttpClientInterface {
 	 */
 	public function post( $url, array $args ) {
 		if ( ! function_exists( 'wp_safe_remote_post' ) ) {
-			throw new ImportException( 'The REST reader needs WordPress to be loaded.' );
+			throw new ImportException( Strings::get( 'The REST reader needs WordPress to be loaded.' ) );
 		}
 
 		$response = wp_safe_remote_post( $url, $args );
 		if ( function_exists( 'is_wp_error' ) && is_wp_error( $response ) ) {
-			throw new ImportException( 'The sign-in service could not be reached.' );
+			throw new ImportException( Strings::get( 'The sign-in service could not be reached.' ) );
 		}
 
 		$code    = (int) wp_remote_retrieve_response_code( $response );

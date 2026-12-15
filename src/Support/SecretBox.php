@@ -8,6 +8,7 @@
 namespace Cokama\Import\Support;
 
 use Cokama\Import\Exception\ImportException;
+use Cokama\Import\Support\Strings;
 
 /**
  * Encrypts small secrets with AES-256-CBC and an HMAC-SHA256 tag.
@@ -34,7 +35,7 @@ final class SecretBox {
 		$iv        = random_bytes( 16 );
 		$cipher    = openssl_encrypt( $plaintext, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv );
 		if ( false === $cipher ) {
-			throw new ImportException( 'The secret could not be encrypted.' );
+			throw new ImportException( Strings::get( 'The secret could not be encrypted.' ) );
 		}
 		$mac = hash_hmac( 'sha256', self::PREFIX . '|' . $iv . '|' . $cipher, $key, true );
 
@@ -52,22 +53,22 @@ final class SecretBox {
 	public static function decrypt( $payload, $secret = null ) {
 		$parts = explode( '.', (string) $payload );
 		if ( 4 !== count( $parts ) || self::PREFIX !== $parts[0] ) {
-			throw new ImportException( 'The stored secret could not be read.' );
+			throw new ImportException( Strings::get( 'The stored secret could not be read.' ) );
 		}
 		$iv     = self::decode( $parts[1] );
 		$cipher = self::decode( $parts[2] );
 		$mac    = self::decode( $parts[3] );
 		if ( false === $iv || false === $cipher || false === $mac || 16 !== strlen( $iv ) ) {
-			throw new ImportException( 'The stored secret could not be read.' );
+			throw new ImportException( Strings::get( 'The stored secret could not be read.' ) );
 		}
 		$key      = self::key( $secret );
 		$expected = hash_hmac( 'sha256', self::PREFIX . '|' . $iv . '|' . $cipher, $key, true );
 		if ( ! hash_equals( $expected, $mac ) ) {
-			throw new ImportException( 'The stored secret could not be read on this site.' );
+			throw new ImportException( Strings::get( 'The stored secret could not be read on this site.' ) );
 		}
 		$plain = openssl_decrypt( $cipher, 'aes-256-cbc', $key, OPENSSL_RAW_DATA, $iv );
 		if ( false === $plain ) {
-			throw new ImportException( 'The stored secret could not be read on this site.' );
+			throw new ImportException( Strings::get( 'The stored secret could not be read on this site.' ) );
 		}
 
 		return (string) $plain;
@@ -93,7 +94,7 @@ final class SecretBox {
 	private static function key( $secret ) {
 		$material = null !== $secret && '' !== (string) $secret ? (string) $secret : self::site_secret();
 		if ( '' === $material ) {
-			throw new ImportException( 'The site secret keys are not configured, so keys cannot be stored securely.' );
+			throw new ImportException( Strings::get( 'The site secret keys are not configured, so keys cannot be stored securely.' ) );
 		}
 
 		return hash( 'sha256', 'cokama-import-secret|' . $material, true );

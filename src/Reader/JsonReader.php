@@ -15,6 +15,7 @@ use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
 use Cokama\Import\Support\Json;
 use Cokama\Import\Support\Text;
+use Cokama\Import\Support\Strings;
 
 /**
  * Reads a JSON array of objects, or one object holding one.
@@ -126,7 +127,7 @@ final class JsonReader implements ReaderInterface {
 			return (string) file_get_contents( $source->path() );
 		}
 
-		throw new ImportException( 'This JSON source has no content.' );
+		throw new ImportException( Strings::get( 'This JSON source has no content.' ) );
 	}
 
 	/**
@@ -140,25 +141,25 @@ final class JsonReader implements ReaderInterface {
 	private function decode( $bytes, ReadOptions $options ) {
 		$decoded = json_decode( (string) $bytes, true, 64, JSON_BIGINT_AS_STRING );
 		if ( JSON_ERROR_NONE !== json_last_error() && function_exists( 'json_last_error_msg' ) ) {
-			throw new ImportException( 'This feed is not valid JSON: ' . json_last_error_msg() );
+			throw new ImportException( Strings::format( 'This feed is not valid JSON: %s', json_last_error_msg() ) );
 		}
 
 		if ( null === $decoded ) {
-			throw new ImportException( 'This feed is empty JSON.' );
+			throw new ImportException( Strings::get( 'This feed is empty JSON.' ) );
 		}
 
 		$path = $options->json_path();
 		if ( null !== $path ) {
 			foreach ( explode( '.', $path ) as $segment ) {
 				if ( ! is_array( $decoded ) || ! array_key_exists( $segment, $decoded ) ) {
-					throw new ImportException( 'The JSON path "' . $path . '" was not found in the feed.' );
+					throw new ImportException( Strings::format( 'The JSON path "%s" was not found in the feed.', $path ) );
 				}
 				$decoded = $decoded[ $segment ];
 			}
 		}
 
 		if ( ! is_array( $decoded ) ) {
-			throw new ImportException( 'The selected JSON value must be an object or a list.' );
+			throw new ImportException( Strings::get( 'The selected JSON value must be an object or a list.' ) );
 		}
 
 		return $decoded;

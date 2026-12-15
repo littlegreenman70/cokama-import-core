@@ -13,6 +13,7 @@ use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
 use Cokama\Import\Support\Filters;
 use Cokama\Import\Support\Url;
+use Cokama\Import\Support\Strings;
 
 /**
  * Reads records from a GET-only JSON API with optional key header and pagination.
@@ -68,11 +69,11 @@ final class RestJsonReader implements ReaderInterface {
 			$base_url = trim( (string) $this->setting( $source, $options, 'url', '' ) );
 		}
 		if ( '' === $base_url ) {
-			throw new ImportException( 'Enter the API URL.' );
+			throw new ImportException( Strings::get( 'Enter the API URL.' ) );
 		}
 		$pagination = strtolower( (string) $this->setting( $source, $options, 'pagination', 'none' ) );
 		if ( ! in_array( $pagination, array( 'none', 'page', 'offset', 'next_url', 'link' ), true ) ) {
-			throw new ImportException( 'Choose a supported pagination mode.' );
+			throw new ImportException( Strings::get( 'Choose a supported pagination mode.' ) );
 		}
 		$max_pages          = (int) $this->setting( $source, $options, 'max_pages', self::DEFAULT_PAGE_CAP );
 		$max_pages          = max( 1, min( self::DEFAULT_PAGE_CAP, $max_pages ) );
@@ -132,14 +133,14 @@ final class RestJsonReader implements ReaderInterface {
 			$body         = (string) $response['body'];
 			$total_bytes += strlen( $body );
 			if ( $total_bytes > $max_bytes * $max_pages ) {
-				throw new ImportException( 'The API response is larger than the import limit.' );
+				throw new ImportException( Strings::get( 'The API response is larger than the import limit.' ) );
 			}
 			$decoded = json_decode( $body, true, 64, JSON_BIGINT_AS_STRING );
 			if ( JSON_ERROR_NONE !== json_last_error() ) {
-				throw new ImportException( 'The API did not return valid JSON.' );
+				throw new ImportException( Strings::get( 'The API did not return valid JSON.' ) );
 			}
 			if ( ! is_array( $decoded ) ) {
-				throw new ImportException( 'The API returned JSON that is not a list of records.' );
+				throw new ImportException( Strings::get( 'The API returned JSON that is not a list of records.' ) );
 			}
 
 			$selected  = self::select_path( $decoded, $path );
@@ -159,7 +160,7 @@ final class RestJsonReader implements ReaderInterface {
 				$records[] = $item;
 				++$page_count;
 				if ( count( $records ) > self::MAX_RECORDS ) {
-					throw new ImportException( 'The API returned more than ' . self::MAX_RECORDS . ' records; narrow the query.' );
+					throw new ImportException( Strings::format( 'The API returned more than %d records; narrow the query.', self::MAX_RECORDS ) );
 				}
 			}
 
@@ -251,13 +252,13 @@ final class RestJsonReader implements ReaderInterface {
 		$code              = (int) $response['code'];
 		$body              = (string) $response['body'];
 		if ( $code < 200 || $code > 299 ) {
-			throw new ImportException( 'The API answered with HTTP ' . $code . '.' );
+			throw new ImportException( Strings::format( 'The API answered with HTTP %s.', $code ) );
 		}
 		if ( strlen( $body ) > $max_bytes ) {
-			throw new ImportException( sprintf( 'The API response is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
+			throw new ImportException( Strings::format( 'The API response is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
 		}
 		if ( '' === trim( $body ) ) {
-			throw new ImportException( 'The API returned an empty response.' );
+			throw new ImportException( Strings::get( 'The API returned an empty response.' ) );
 		}
 
 		return $response;
@@ -334,7 +335,7 @@ final class RestJsonReader implements ReaderInterface {
 					if ( ! $required ) {
 						return null;
 					}
-					throw new ImportException( 'The JSON path "' . $path . '" was not found in the API response.' );
+					throw new ImportException( Strings::format( 'The JSON path "%s" was not found in the API response.', $path ) );
 				}
 				$value = $value[ $key ];
 			}

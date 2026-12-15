@@ -255,7 +255,7 @@ final class Cache {
 	private function normalise_record( array $record, $stored ) {
 		$data = isset( $record['data'] ) && is_array( $record['data'] ) ? $record['data'] : array();
 		if ( isset( $data['schema'] ) && TableData::SCHEMA !== (int) $data['schema'] ) {
-			throw new InvalidTableDataException( 'Unsupported cached table schema: ' . (int) $data['schema'] );
+			throw new InvalidTableDataException( Strings::format( 'Unsupported cached table schema: %d', (int) $data['schema'] ) );
 		}
 
 		return array(
@@ -372,7 +372,7 @@ final class Cache {
 	private function decode( $json ) {
 		$data = json_decode( $json, true, 64 );
 		if ( ! is_array( $data ) ) {
-			throw new InvalidTableDataException( 'Stored table data is corrupt.' );
+			throw new InvalidTableDataException( Strings::get( 'Stored table data is corrupt.' ) );
 		}
 
 		return $data;

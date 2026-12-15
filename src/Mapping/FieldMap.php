@@ -9,6 +9,7 @@ namespace Cokama\Import\Mapping;
 
 use Cokama\Import\Exception\ImportException;
 use Cokama\Import\Model\TableData;
+use Cokama\Import\Support\Strings;
 
 /**
  * Chooses, orders, renames, hides and types columns.
@@ -38,7 +39,7 @@ final class FieldMap {
 				$column = array( 'key' => $column );
 			}
 			if ( ! is_array( $column ) || ! isset( $column['key'] ) || '' === (string) $column['key'] ) {
-				throw new ImportException( 'Every mapped column needs a key.' );
+				throw new ImportException( Strings::get( 'Every mapped column needs a key.' ) );
 			}
 
 			$key             = (string) $column['key'];

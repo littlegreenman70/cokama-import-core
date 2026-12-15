@@ -7,6 +7,8 @@
 
 namespace Cokama\Import\Mapping;
 
+use Cokama\Import\Support\Strings;
+
 /**
  * The closed list of column types a mapped table can use.
  */
@@ -147,19 +149,19 @@ final class ColumnTypes {
 	 */
 	public static function label( $type ) {
 		$labels = array(
-			self::TEXT      => 'Text',
-			self::NUMBER    => 'Number',
-			self::MONEY     => 'Money',
-			self::PERCENT   => 'Percentage',
-			self::DATE      => 'Date',
-			self::TIME      => 'Time',
-			self::DAY_TIME  => 'Day and time',
-			self::DURATION  => 'Duration',
-			self::PHONE     => 'Phone',
-			self::EMAIL     => 'Email',
-			self::URL       => 'Link',
-			self::LONG_TEXT => 'Long text',
-			self::BOOLEAN   => 'Yes or no',
+			self::TEXT      => Strings::get( 'Text' ),
+			self::NUMBER    => Strings::get( 'Number' ),
+			self::MONEY     => Strings::get( 'Money' ),
+			self::PERCENT   => Strings::get( 'Percentage' ),
+			self::DATE      => Strings::get( 'Date' ),
+			self::TIME      => Strings::get( 'Time' ),
+			self::DAY_TIME  => Strings::get( 'Day and time' ),
+			self::DURATION  => Strings::get( 'Duration' ),
+			self::PHONE     => Strings::get( 'Phone' ),
+			self::EMAIL     => Strings::get( 'Email' ),
+			self::URL       => Strings::get( 'Link' ),
+			self::LONG_TEXT => Strings::get( 'Long text' ),
+			self::BOOLEAN   => Strings::get( 'Yes or no' ),
 		);
 
 		$type = self::normalise( $type );

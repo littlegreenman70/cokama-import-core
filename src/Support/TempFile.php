@@ -8,6 +8,7 @@
 namespace Cokama\Import\Support;
 
 use Cokama\Import\Exception\ImportException;
+use Cokama\Import\Support\Strings;
 
 /**
  * Creates and removes temporary files for readers.
@@ -28,12 +29,12 @@ final class TempFile {
 	public static function create( $bytes ) {
 		$path = tempnam( sys_get_temp_dir(), 'cokama-import-' );
 		if ( false === $path ) {
-			throw new ImportException( 'Could not create a temporary file for the upload.' );
+			throw new ImportException( Strings::get( 'Could not create a temporary file for the upload.' ) );
 		}
 
 		if ( false === file_put_contents( $path, $bytes ) ) {
 			self::delete( $path );
-			throw new ImportException( 'Could not write the temporary upload file.' );
+			throw new ImportException( Strings::get( 'Could not write the temporary upload file.' ) );
 		}
 
 		return $path;

@@ -11,6 +11,7 @@ use Cokama\Import\Exception\ImportException;
 use Cokama\Import\Model\ReadOptions;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
+use Cokama\Import\Support\Strings;
 
 /**
  * Reads tables or read-only SELECT queries from this WordPress site's database.
@@ -66,51 +67,51 @@ final class MySqlReader implements ReaderInterface {
 	public static function validate_query( $sql ) {
 		$sql = trim( (string) $sql );
 		if ( '' === $sql ) {
-			throw new ImportException( 'Enter a SELECT query.' );
+			throw new ImportException( Strings::get( 'Enter a SELECT query.' ) );
 		}
 		if ( false !== strpos( $sql, "\0" ) ) {
-			throw new ImportException( 'The query contains an invalid character.' );
+			throw new ImportException( Strings::get( 'The query contains an invalid character.' ) );
 		}
 		if ( false !== strpos( $sql, ';' ) ) {
-			throw new ImportException( 'Semicolons are not allowed in a database query.' );
+			throw new ImportException( Strings::get( 'Semicolons are not allowed in a database query.' ) );
 		}
 		$masked = self::mask( $sql );
 		$masked = trim( $masked );
 		if ( ! preg_match( '/^(?:select|with)\b/i', $masked ) ) {
-			throw new ImportException( 'Only a single SELECT or WITH ... SELECT query is allowed.' );
+			throw new ImportException( Strings::get( 'Only a single SELECT or WITH ... SELECT query is allowed.' ) );
 		}
 		if ( preg_match( '/^with\b/i', $masked ) && ! preg_match( '/\bselect\b/i', $masked ) ) {
-			throw new ImportException( 'A WITH query must contain a SELECT.' );
+			throw new ImportException( Strings::get( 'A WITH query must contain a SELECT.' ) );
 		}
 		$forbidden = array(
-			'/\binto\b/i'         => 'INTO is not allowed in a read-only query.',
-			'/\bfor\s+update\b/i' => 'FOR UPDATE is not allowed in a read-only query.',
-			'/\bfor\s+share\b/i'  => 'FOR SHARE is not allowed in a read-only query.',
-			'/\block\b/i'         => 'LOCK is not allowed in a read-only query.',
-			'/\boutfile\b/i'      => 'OUTFILE is not allowed in a read-only query.',
-			'/\bdumpfile\b/i'     => 'DUMPFILE is not allowed in a read-only query.',
-			'/\binsert\b/i'       => 'Only SELECT queries are allowed.',
-			'/\bupdate\b/i'       => 'Only SELECT queries are allowed.',
-			'/\bdelete\b/i'       => 'Only SELECT queries are allowed.',
-			'/\bdrop\b/i'         => 'Only SELECT queries are allowed.',
-			'/\balter\b/i'        => 'Only SELECT queries are allowed.',
-			'/\bcreate\b/i'       => 'Only SELECT queries are allowed.',
-			'/\btruncate\b/i'     => 'Only SELECT queries are allowed.',
-			'/\breplace\b/i'      => 'Only SELECT queries are allowed.',
-			'/\brename\b/i'       => 'Only SELECT queries are allowed.',
-			'/\bgrant\b/i'        => 'Only SELECT queries are allowed.',
-			'/\brevoke\b/i'       => 'Only SELECT queries are allowed.',
-			'/\bcall\b/i'         => 'Only SELECT queries are allowed.',
-			'/\bexec\b/i'         => 'Only SELECT queries are allowed.',
-			'/\bexecute\b/i'      => 'Only SELECT queries are allowed.',
-			'/\bhandler\b/i'      => 'Only SELECT queries are allowed.',
-			'/\bdo\b/i'           => 'Only SELECT queries are allowed.',
-			'/\bload_file\b/i'    => 'LOAD_FILE is not allowed.',
-			'/\bsleep\b/i'        => 'SLEEP is not allowed.',
-			'/\bbenchmark\b/i'    => 'BENCHMARK is not allowed.',
-			'/\bget_lock\b/i'     => 'GET_LOCK is not allowed.',
-			'/\brelease_lock\b/i' => 'RELEASE_LOCK is not allowed.',
-			'/\bprepare\b/i'      => 'PREPARE is not allowed.',
+			'/\binto\b/i'         => Strings::get( 'INTO is not allowed in a read-only query.' ),
+			'/\bfor\s+update\b/i' => Strings::get( 'FOR UPDATE is not allowed in a read-only query.' ),
+			'/\bfor\s+share\b/i'  => Strings::get( 'FOR SHARE is not allowed in a read-only query.' ),
+			'/\block\b/i'         => Strings::get( 'LOCK is not allowed in a read-only query.' ),
+			'/\boutfile\b/i'      => Strings::get( 'OUTFILE is not allowed in a read-only query.' ),
+			'/\bdumpfile\b/i'     => Strings::get( 'DUMPFILE is not allowed in a read-only query.' ),
+			'/\binsert\b/i'       => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bupdate\b/i'       => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bdelete\b/i'       => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bdrop\b/i'         => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\balter\b/i'        => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bcreate\b/i'       => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\btruncate\b/i'     => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\breplace\b/i'      => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\brename\b/i'       => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bgrant\b/i'        => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\brevoke\b/i'       => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bcall\b/i'         => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bexec\b/i'         => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bexecute\b/i'      => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bhandler\b/i'      => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bdo\b/i'           => Strings::get( 'Only SELECT queries are allowed.' ),
+			'/\bload_file\b/i'    => Strings::get( 'LOAD_FILE is not allowed.' ),
+			'/\bsleep\b/i'        => Strings::get( 'SLEEP is not allowed.' ),
+			'/\bbenchmark\b/i'    => Strings::get( 'BENCHMARK is not allowed.' ),
+			'/\bget_lock\b/i'     => Strings::get( 'GET_LOCK is not allowed.' ),
+			'/\brelease_lock\b/i' => Strings::get( 'RELEASE_LOCK is not allowed.' ),
+			'/\bprepare\b/i'      => Strings::get( 'PREPARE is not allowed.' ),
 		);
 		foreach ( $forbidden as $pattern => $message ) {
 			if ( preg_match( $pattern, $masked ) ) {
@@ -132,7 +133,7 @@ final class MySqlReader implements ReaderInterface {
 	public static function apply_prefix( $sql, $prefix ) {
 		$prefix = (string) $prefix;
 		if ( '' !== $prefix && ! preg_match( '/^[A-Za-z0-9_$]+$/', $prefix ) ) {
-			throw new ImportException( 'The site database prefix contains unexpected characters.' );
+			throw new ImportException( Strings::get( 'The site database prefix contains unexpected characters.' ) );
 		}
 
 		return str_replace( '{prefix}', $prefix, (string) $sql );
@@ -179,7 +180,7 @@ final class MySqlReader implements ReaderInterface {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live admin-only table listing, not cacheable.
 		$rows = $wpdb->get_col( 'SHOW TABLES' );
 		if ( ! is_array( $rows ) ) {
-			throw new ImportException( 'The site database tables could not be listed.' );
+			throw new ImportException( Strings::get( 'The site database tables could not be listed.' ) );
 		}
 
 		return array_values( array_map( 'strval', $rows ) );
@@ -196,13 +197,13 @@ final class MySqlReader implements ReaderInterface {
 		$table = (string) $table;
 		$all   = $this->tables();
 		if ( ! in_array( $table, $all, true ) ) {
-			throw new ImportException( 'That table is not in this site\'s database.' );
+			throw new ImportException( Strings::get( 'That table is not in this site\'s database.' ) );
 		}
 		$wpdb = $this->db();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Live admin-only schema lookup, not cacheable.
 		$rows = $wpdb->get_results( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table ), self::array_a() );
 		if ( ! is_array( $rows ) ) {
-			throw new ImportException( 'The table columns could not be read.' );
+			throw new ImportException( Strings::get( 'The table columns could not be read.' ) );
 		}
 		$columns = array();
 		foreach ( $rows as $row ) {
@@ -225,10 +226,10 @@ final class MySqlReader implements ReaderInterface {
 	public function read( Source $source, ReadOptions $options ) {
 		$trusted = (bool) $options->get( 'trusted_internal', false );
 		if ( ! $trusted && function_exists( 'current_user_can' ) && ! current_user_can( 'manage_options' ) ) {
-			throw new ImportException( 'Only site administrators can read the site database.' );
+			throw new ImportException( Strings::get( 'Only site administrators can read the site database.' ) );
 		}
 		if ( self::is_disabled() ) {
-			throw new ImportException( 'Database SQL sources are switched off on this site.' );
+			throw new ImportException( Strings::get( 'Database SQL sources are switched off on this site.' ) );
 		}
 		$wpdb  = $this->db();
 		$mode  = strtolower( (string) $this->setting( $source, $options, 'mode', '' ) );
@@ -252,11 +253,11 @@ final class MySqlReader implements ReaderInterface {
 
 		$table = (string) $this->setting( $source, $options, 'table', '' );
 		if ( '' === $table ) {
-			throw new ImportException( 'Choose a table from this site\'s database.' );
+			throw new ImportException( Strings::get( 'Choose a table from this site\'s database.' ) );
 		}
 		$tables = $this->tables();
 		if ( ! in_array( $table, $tables, true ) ) {
-			throw new ImportException( 'That table is not in this site\'s database.' );
+			throw new ImportException( Strings::get( 'That table is not in this site\'s database.' ) );
 		}
 		$available = $this->columns( $table );
 		$chosen    = $this->setting( $source, $options, 'columns', array() );
@@ -274,7 +275,7 @@ final class MySqlReader implements ReaderInterface {
 		}
 		foreach ( $chosen as $column ) {
 			if ( ! in_array( $column, $available, true ) ) {
-				throw new ImportException( 'The column "' . $column . '" is not in that table.' );
+				throw new ImportException( Strings::format( 'The column "%s" is not in that table.', $column ) );
 			}
 		}
 		$list  = implode( ', ', array_map( array( __CLASS__, 'quote_identifier' ), $chosen ) );
@@ -311,14 +312,14 @@ final class MySqlReader implements ReaderInterface {
 			$wpdb->query( $wpdb->prepare( 'PREPARE cokama_import_read FROM %s', $sql ) );
 			if ( ! empty( $wpdb->last_error ) ) {
 				$error = (string) $wpdb->last_error;
-				throw new ImportException( 'The database query failed: ' . $error );
+				throw new ImportException( Strings::format( 'The database query failed: %s', $error ) );
 			}
 			$prepared = true;
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Executes the prepared read-only statement; live data is never cached.
 			$rows = $wpdb->get_results( 'EXECUTE cokama_import_read', self::array_a() );
 			if ( ! empty( $wpdb->last_error ) ) {
 				$error = (string) $wpdb->last_error;
-				throw new ImportException( 'The database query failed: ' . $error );
+				throw new ImportException( Strings::format( 'The database query failed: %s', $error ) );
 			}
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Release the server-side prepared statement.
 			$wpdb->query( 'DEALLOCATE PREPARE cokama_import_read' );
@@ -340,7 +341,7 @@ final class MySqlReader implements ReaderInterface {
 			}
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Roll back the read-only transaction after an exception.
 			$wpdb->query( 'ROLLBACK' );
-			throw new ImportException( 'The database query failed.' );
+			throw new ImportException( Strings::get( 'The database query failed.' ) );
 		}
 
 		return is_array( $rows ) ? $rows : array();
@@ -411,7 +412,7 @@ final class MySqlReader implements ReaderInterface {
 		if ( isset( $GLOBALS['wpdb'] ) && is_object( $GLOBALS['wpdb'] ) ) {
 			return $GLOBALS['wpdb'];
 		}
-		throw new ImportException( 'The site database is not available.' );
+		throw new ImportException( Strings::get( 'The site database is not available.' ) );
 	}
 
 	/**
@@ -493,21 +494,21 @@ final class MySqlReader implements ReaderInterface {
 				continue;
 			}
 			if ( ';' === $char ) {
-				throw new ImportException( 'Semicolons are not allowed in a database query.' );
+				throw new ImportException( Strings::get( 'Semicolons are not allowed in a database query.' ) );
 			}
 			if ( '#' === $char ) {
-				throw new ImportException( 'Comments are not allowed in a database query.' );
+				throw new ImportException( Strings::get( 'Comments are not allowed in a database query.' ) );
 			}
 			if ( '-' === $char && $i + 1 < $length && '-' === $sql[ $i + 1 ] ) {
-				throw new ImportException( 'Comments are not allowed in a database query.' );
+				throw new ImportException( Strings::get( 'Comments are not allowed in a database query.' ) );
 			}
 			if ( '/' === $char && $i + 1 < $length && '*' === $sql[ $i + 1 ] ) {
-				throw new ImportException( 'Comments are not allowed in a database query.' );
+				throw new ImportException( Strings::get( 'Comments are not allowed in a database query.' ) );
 			}
 			$out .= $char;
 		}
 		if ( '' !== $in_quote ) {
-			throw new ImportException( 'The query has an unclosed quote.' );
+			throw new ImportException( Strings::get( 'The query has an unclosed quote.' ) );
 		}
 
 		return $out;

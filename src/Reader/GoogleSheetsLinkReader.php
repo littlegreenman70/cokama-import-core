@@ -12,6 +12,7 @@ use Cokama\Import\Model\ReadOptions;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
 use Cokama\Import\Support\Url;
+use Cokama\Import\Support\Strings;
 
 /**
  * Reads a Google Sheet from a normal share link.
@@ -58,23 +59,23 @@ final class GoogleSheetsLinkReader implements ReaderInterface {
 	public static function parse_link( $url ) {
 		$url = trim( (string) $url );
 		if ( '' === $url ) {
-			throw new ImportException( 'Paste the Google Sheet link.' );
+			throw new ImportException( Strings::get( 'Paste the Google Sheet link.' ) );
 		}
 		if ( ! preg_match( '#^https?://#i', $url ) ) {
 			$url = 'https://' . ltrim( $url, '/' );
 		}
 		$parts = Url::parts( $url );
 		if ( ! is_array( $parts ) ) {
-			throw new ImportException( 'That does not look like a Google Sheets link.' );
+			throw new ImportException( Strings::get( 'That does not look like a Google Sheets link.' ) );
 		}
 		$scheme = isset( $parts['scheme'] ) ? strtolower( (string) $parts['scheme'] ) : '';
 		$host   = isset( $parts['host'] ) ? strtolower( (string) $parts['host'] ) : '';
 		$path   = isset( $parts['path'] ) ? (string) $parts['path'] : '';
 		if ( 'https' !== $scheme || self::HOST !== $host ) {
-			throw new ImportException( 'That is not a docs.google.com Google Sheets link.' );
+			throw new ImportException( Strings::get( 'That is not a docs.google.com Google Sheets link.' ) );
 		}
 		if ( ! preg_match( '#^/spreadsheets/(?:u/[0-9]+/)?d/([A-Za-z0-9_-]{10,})#', $path, $matches ) ) {
-			throw new ImportException( 'That link does not point to a Google Sheet. Copy the address from the browser bar while the sheet is open.' );
+			throw new ImportException( Strings::get( 'That link does not point to a Google Sheet. Copy the address from the browser bar while the sheet is open.' ) );
 		}
 		$id  = $matches[1];
 		$gid = null;
@@ -220,16 +221,16 @@ final class GoogleSheetsLinkReader implements ReaderInterface {
 		$code      = (int) $response['code'];
 		$body      = (string) $response['body'];
 		if ( 401 === $code || 403 === $code || $this->looks_like_sign_in( $body ) ) {
-			throw new ImportException( 'This Google Sheet is private. Set sharing to "Anyone with the link can view", or add a Google service account.' );
+			throw new ImportException( Strings::get( 'This Google Sheet is private. Set sharing to "Anyone with the link can view", or add a Google service account.' ) );
 		}
 		if ( $code < 200 || $code > 299 ) {
-			throw new ImportException( 'Google Sheets answered with HTTP ' . $code . '.' );
+			throw new ImportException( Strings::format( 'Google Sheets answered with HTTP %s.', $code ) );
 		}
 		if ( strlen( $body ) > $max_bytes ) {
-			throw new ImportException( sprintf( 'This Google Sheet is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
+			throw new ImportException( Strings::format( 'This Google Sheet is larger than the %s MB import limit.', round( $max_bytes / 1048576, 1 ) ) );
 		}
 		if ( '' === trim( $body ) ) {
-			throw new ImportException( 'The Google Sheet returned an empty file.' );
+			throw new ImportException( Strings::get( 'The Google Sheet returned an empty file.' ) );
 		}
 
 		return $body;

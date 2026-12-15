@@ -8,6 +8,7 @@
 namespace Cokama\Import\Rest;
 
 use Cokama\Import\Storage\Cache;
+use Cokama\Import\Support\Strings;
 
 /**
  * Registers /{prefix}/v1/source/{id} for published tables.
@@ -62,7 +63,7 @@ final class Routes {
 
 					return new \WP_Error(
 						'cokama_import_forbidden',
-						'This table is not published.',
+						Strings::get( 'This table is not published.' ),
 						array( 'status' => 403 )
 					);
 				},
@@ -79,12 +80,12 @@ final class Routes {
 	public function respond( $request ) {
 		$id = isset( $request['id'] ) ? (string) $request['id'] : '';
 		if ( ! preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $id ) ) {
-			return new \WP_Error( 'cokama_import_bad_id', 'Unknown table.', array( 'status' => 404 ) );
+			return new \WP_Error( 'cokama_import_bad_id', Strings::get( 'Unknown table.' ), array( 'status' => 404 ) );
 		}
 
 		$record = $this->cache->get( $id );
 		if ( null === $record || empty( $record['data'] ) ) {
-			return new \WP_Error( 'cokama_import_not_found', 'Unknown table.', array( 'status' => 404 ) );
+			return new \WP_Error( 'cokama_import_not_found', Strings::get( 'Unknown table.' ), array( 'status' => 404 ) );
 		}
 
 		$etag          = '"' . md5( (string) $record['hash'] ) . '"';
