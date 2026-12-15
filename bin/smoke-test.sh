@@ -9,6 +9,14 @@
 # last-good-data alerts, then removes everything it created.
 set -euo pipefail
 
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+if [ "${1:-}" = "--local" ]; then
+	SITE="${COKAMA_SMOKE_SITE:-/opt/homebrew/var/www/www.cokama.new}"
+	php -d memory_limit=512M /opt/homebrew/bin/wp --path="${SITE}" --allow-root eval-file "${ROOT}/tests/smoke/local.php"
+	exit $?
+fi
+
 VERSION="${1:-8.4}"
 case "$VERSION" in
 	7.4|8.4) ;;
@@ -17,8 +25,6 @@ case "$VERSION" in
 		exit 2
 		;;
 esac
-
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 NETWORK="kic-smoke-net"
 DB="kic-smoke-db"
 WEB="kic-smoke-wp"

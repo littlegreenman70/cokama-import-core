@@ -1,32 +1,50 @@
 <?php
 /**
- * Google Sheets reader stub.
+ * Google Sheets reader.
  *
  * @package Cokama\Import
  */
 
 namespace Cokama\Import\Reader;
 
-use Cokama\Import\Exception\NotImplementedException;
 use Cokama\Import\Model\ReadOptions;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
 
 /**
- * Reserved for the Google Sheets sync engine.
- *
- * A published "Publish to web as CSV" link already works through UrlReader.
+ * Reads Google Sheets from a share link, or through a service account when one is supplied.
  */
 final class GoogleSheetsReader implements ReaderInterface {
 
 	/**
-	 * Not implemented yet.
+	 * HTTP client.
+	 *
+	 * @var HttpClientInterface|null
+	 */
+	private $client;
+
+	/**
+	 * Build the reader.
+	 *
+	 * @param HttpClientInterface|null $client HTTP client.
+	 */
+	public function __construct( ?HttpClientInterface $client = null ) {
+		$this->client = $client;
+	}
+
+	/**
+	 * Read the sheet.
 	 *
 	 * @param Source      $source  Source.
 	 * @param ReadOptions $options Options.
-	 * @throws NotImplementedException Always.
+	 * @return TableData
 	 */
-	public function read( Source $source, ReadOptions $options ): TableData {
-		throw new NotImplementedException( 'Google Sheets sync is not implemented in import core 1.2.21. Use the sheet\'s published CSV link with the URL source instead.' );
+	public function read( Source $source, ReadOptions $options ) {
+		$account = $source->option( 'service_account', null );
+		if ( ! empty( $account ) ) {
+			return ( new GoogleSheetsServiceAccountReader( $this->client ) )->read( $source, $options );
+		}
+
+		return ( new GoogleSheetsLinkReader( $this->client ) )->read( $source, $options );
 	}
 }

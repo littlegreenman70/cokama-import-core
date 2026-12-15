@@ -1,30 +1,45 @@
 <?php
 /**
- * OneDrive reader stub.
+ * OneDrive reader.
  *
  * @package Cokama\Import
  */
 
 namespace Cokama\Import\Reader;
 
-use Cokama\Import\Exception\NotImplementedException;
 use Cokama\Import\Model\ReadOptions;
 use Cokama\Import\Model\Source;
 use Cokama\Import\Model\TableData;
 
 /**
- * Reserved for the OneDrive sync engine.
+ * Reads OneDrive and SharePoint share links as XLSX or CSV.
  */
 final class OneDriveReader implements ReaderInterface {
 
 	/**
-	 * Not implemented yet.
+	 * HTTP client.
+	 *
+	 * @var HttpClientInterface|null
+	 */
+	private $client;
+
+	/**
+	 * Build the reader.
+	 *
+	 * @param HttpClientInterface|null $client HTTP client.
+	 */
+	public function __construct( ?HttpClientInterface $client = null ) {
+		$this->client = $client;
+	}
+
+	/**
+	 * Read the file.
 	 *
 	 * @param Source      $source  Source.
 	 * @param ReadOptions $options Options.
-	 * @throws NotImplementedException Always.
+	 * @return TableData
 	 */
-	public function read( Source $source, ReadOptions $options ): TableData {
-		throw new NotImplementedException( 'OneDrive sync is not implemented in import core 1.2.21. Download the file and upload it instead.' );
+	public function read( Source $source, ReadOptions $options ) {
+		return ( new OneDriveLinkReader( $this->client ) )->read( $source, $options );
 	}
 }

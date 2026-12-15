@@ -42,3 +42,11 @@
 - Fixed `bin/smoke-test.sh`: TCP MariaDB `SELECT 1` wait with 120-second timeout; here-string checks; offline `SMOKE_EXTRA` activates bundled plugins only.
 - Added `accent-ink` theme token so a pale accent falls back to readable body text on headings and links.
 - Next: green PR checks and merge by Cormac.
+
+## Prompt 12
+
+- Added shared capture helper in `tests/e2e/helpers/capture-helper.js` (hide-only Elementor licence overlay plus DOM/computed-style assertions) and `--local` smoke mode in `bin/smoke-test.sh`.
+- Step 1 readers: `GoogleSheetsLinkReader`, `GoogleSheetsServiceAccountReader` (RS256 JWT via OpenSSL, cached token), `OneDriveLinkReader`, `MySqlReader` (table mode, guarded read-only query mode, read-only transaction, limit, disable constant), `RestJsonReader` (GET only, API key/header, JSON path, four pagination modes, page cap, SSRF guard), `MatrixBuilder`, `SecretBox`.
+- Facade readers (`GoogleSheetsReader`, `OneDriveReader`, `DatabaseReader`, `RestReader`) now delegate to the real readers.
+- Unit suite: 308 tests / 658 assertions passing; lint, compat (7.4), PHPStan and check-suppressions clean.
+- Next: rebundle core into Spreadsheet Tables and Pro 1.2.21.
