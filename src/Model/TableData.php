@@ -9,6 +9,7 @@ namespace Cokama\Import\Model;
 
 use Cokama\Import\Exception\InvalidTableDataException;
 use Cokama\Import\Support\Filters;
+use Cokama\Import\Support\Strings;
 
 /**
  * Versioned, JSON-safe table payload shared by every Cokama Import plugin.
@@ -142,7 +143,7 @@ final class TableData {
 		if ( isset( $data['schema'] ) ) {
 			$schema = (int) $data['schema'];
 			if ( self::SCHEMA !== $schema ) {
-				throw new InvalidTableDataException( 'Unsupported table data schema: ' . $schema );
+				throw new InvalidTableDataException( Strings::format( 'Unsupported table data schema: %s', $schema ) );
 			}
 		}
 
@@ -481,7 +482,7 @@ final class TableData {
 		);
 
 		if ( '' !== $normalised['imported_at'] && ! preg_match( '/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/', $normalised['imported_at'] ) ) {
-			throw new InvalidTableDataException( 'imported_at must be a UTC timestamp such as 2026-12-13T15:00:00Z.' );
+			throw new InvalidTableDataException( Strings::get( 'imported_at must be a UTC timestamp such as 2026-12-13T15:00:00Z.' ) );
 		}
 
 		return $normalised;
@@ -496,19 +497,19 @@ final class TableData {
 	 */
 	private static function normalise_columns( $columns ) {
 		if ( ! is_array( $columns ) ) {
-			throw new InvalidTableDataException( 'columns must be a list.' );
+			throw new InvalidTableDataException( Strings::get( 'columns must be a list.' ) );
 		}
 
 		$normalised = array();
 		$seen       = array();
 		foreach ( $columns as $column ) {
 			if ( ! is_array( $column ) || ! isset( $column['key'] ) || '' === (string) $column['key'] ) {
-				throw new InvalidTableDataException( 'Every column needs a key.' );
+				throw new InvalidTableDataException( Strings::get( 'Every column needs a key.' ) );
 			}
 
 			$key = (string) $column['key'];
 			if ( isset( $seen[ $key ] ) ) {
-				throw new InvalidTableDataException( 'Duplicate column key: ' . $key );
+				throw new InvalidTableDataException( Strings::format( 'Duplicate column key: %s', $key ) );
 			}
 			$seen[ $key ] = true;
 
@@ -533,17 +534,17 @@ final class TableData {
 	 */
 	private static function normalise_styles( $styles ) {
 		if ( ! is_array( $styles ) ) {
-			throw new InvalidTableDataException( 'styles must be a dictionary.' );
+			throw new InvalidTableDataException( Strings::get( 'styles must be a dictionary.' ) );
 		}
 
 		$normalised = array();
 		foreach ( $styles as $id => $style ) {
 			$id = (string) $id;
 			if ( ! preg_match( '/^s[0-9]+$/', $id ) ) {
-				throw new InvalidTableDataException( 'Style ids must look like s1.' );
+				throw new InvalidTableDataException( Strings::get( 'Style ids must look like s1.' ) );
 			}
 			if ( ! is_array( $style ) ) {
-				throw new InvalidTableDataException( 'Style ' . $id . ' must be an array.' );
+				throw new InvalidTableDataException( Strings::format( 'Style %s must be an array.', $id ) );
 			}
 			$normalised[ $id ] = $style;
 		}
@@ -561,16 +562,16 @@ final class TableData {
 	 */
 	private static function normalise_rows( $rows, $column_max ) {
 		if ( ! is_array( $rows ) ) {
-			throw new InvalidTableDataException( 'rows must be a list.' );
+			throw new InvalidTableDataException( Strings::get( 'rows must be a list.' ) );
 		}
 
 		$normalised = array();
 		foreach ( $rows as $row ) {
 			if ( ! is_array( $row ) ) {
-				throw new InvalidTableDataException( 'Every row must be a list of cells.' );
+				throw new InvalidTableDataException( Strings::get( 'Every row must be a list of cells.' ) );
 			}
 			if ( count( $row ) > $column_max ) {
-				throw new InvalidTableDataException( 'A row has more cells than there are columns.' );
+				throw new InvalidTableDataException( Strings::get( 'A row has more cells than there are columns.' ) );
 			}
 
 			$cells = array();
@@ -598,10 +599,10 @@ final class TableData {
 		$value = array_key_exists( 'v', $cell ) ? $cell['v'] : null;
 
 		if ( is_float( $value ) && ( is_nan( $value ) || is_infinite( $value ) ) ) {
-			throw new InvalidTableDataException( 'Cell values must be finite.' );
+			throw new InvalidTableDataException( Strings::get( 'Cell values must be finite.' ) );
 		}
 		if ( null !== $value && ! is_scalar( $value ) ) {
-			throw new InvalidTableDataException( 'Cell values must be strings, numbers, booleans or null.' );
+			throw new InvalidTableDataException( Strings::get( 'Cell values must be strings, numbers, booleans or null.' ) );
 		}
 
 		$formatted = array_key_exists( 'f', $cell ) && null !== $cell['f'] ? (string) $cell['f'] : '';
@@ -613,7 +614,7 @@ final class TableData {
 		if ( isset( $cell['s'] ) && '' !== (string) $cell['s'] ) {
 			$style = (string) $cell['s'];
 			if ( ! preg_match( '/^s[0-9]+$/', $style ) ) {
-				throw new InvalidTableDataException( 'Cell style ids must look like s1.' );
+				throw new InvalidTableDataException( Strings::get( 'Cell style ids must look like s1.' ) );
 			}
 		}
 
@@ -732,20 +733,20 @@ final class TableData {
 	private function guard_limits( $columns, array $rows, $styles ) {
 		if ( $columns > $this->max_columns ) {
 			throw new InvalidTableDataException(
-				sprintf( 'This table has %1$d columns; the limit is %2$d.', $columns, $this->max_columns )
+				Strings::format( 'This table has %1$d columns; the limit is %2$d.', $columns, $this->max_columns )
 			);
 		}
 
 		$cells = $columns * count( $rows );
 		if ( $cells > $this->max_cells ) {
 			throw new InvalidTableDataException(
-				sprintf( 'This table has %1$d cells; the limit is %2$d.', $cells, $this->max_cells )
+				Strings::format( 'This table has %1$d cells; the limit is %2$d.', $cells, $this->max_cells )
 			);
 		}
 
 		if ( $styles > $this->max_styles ) {
 			throw new InvalidTableDataException(
-				sprintf( 'This table uses %1$d distinct styles; the limit is %2$d. Turn off "keep styles" to import it.', $styles, $this->max_styles )
+				Strings::format( 'This table uses %1$d distinct styles; the limit is %2$d. Turn off "keep styles" to import it.', $styles, $this->max_styles )
 			);
 		}
 	}

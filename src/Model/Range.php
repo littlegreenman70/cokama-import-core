@@ -8,6 +8,7 @@
 namespace Cokama\Import\Model;
 
 use Cokama\Import\Exception\ImportException;
+use Cokama\Import\Support\Strings;
 
 /**
  * Parses simple A1 ranges such as A1:F40 or B2.
@@ -67,11 +68,11 @@ final class Range {
 	public static function parse( $range ) {
 		$range = strtoupper( trim( (string) $range ) );
 		if ( '' === $range ) {
-			throw new ImportException( 'The range is empty.' );
+			throw new ImportException( Strings::get( 'The range is empty.' ) );
 		}
 
 		if ( ! preg_match( '/^([A-Z]{1,3})([0-9]{1,7})(?::([A-Z]{1,3})([0-9]{1,7}))?$/', $range, $matches ) ) {
-			throw new ImportException( 'Ranges must look like A1:F40.' );
+			throw new ImportException( Strings::get( 'Ranges must look like A1:F40.' ) );
 		}
 
 		$start_column = self::column_index( $matches[1] );
@@ -85,7 +86,7 @@ final class Range {
 		}
 
 		if ( $end_column < $start_column || $end_row < $start_row ) {
-			throw new ImportException( 'The range end must come after its start.' );
+			throw new ImportException( Strings::get( 'The range end must come after its start.' ) );
 		}
 
 		return new self( $start_column, $start_row, $end_column, $end_row );
